@@ -41,6 +41,10 @@ body {
   padding: calc(16px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom));
   display: flex; flex-direction: column; align-items: center;
   min-height: 100dvh;
+  transition: padding-bottom 0.2s ease;
+}
+body.no-timer {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
 }
 .wrap {
   width: 100%; max-width: 560px; flex: 1;
@@ -48,6 +52,79 @@ body {
 }
 #view-home, #view-card, #view-review {
   flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
+}
+
+/* Frosted Glass Startup Splash Screen */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(242, 244, 248, 0.58);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+  cursor: pointer;
+  padding: 24px;
+  text-align: center;
+}
+@media (prefers-color-scheme: dark) {
+  .splash-overlay {
+    background: rgba(9, 11, 15, 0.64);
+  }
+}
+.splash-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: splashPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes splashPop {
+  0% { opacity: 0; transform: scale(0.88) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.splash-logo {
+  width: 96px;
+  height: 96px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #27272a 0%, #09090b 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.55rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  margin-bottom: 18px;
+}
+.splash-brand {
+  font-size: 1.48rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.2;
+}
+.splash-vip {
+  color: #f59e0b;
+  font-weight: 900;
+  text-shadow: 0 2px 12px rgba(245, 158, 11, 0.35);
+}
+.splash-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
 }
 
 /* Home Screen Watermark */
@@ -229,6 +306,26 @@ body {
 }
 .extra-split-pill:active { border-color: var(--accent); }
 
+.empty-splits-card {
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: 22px;
+  padding: 26px 18px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.empty-splits-title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+.empty-splits-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
 /* Cards & Buttons */
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
@@ -254,6 +351,104 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .btn-danger-solid { background: var(--del); color: #fff; width: 100%; }
 .btn-danger-solid:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
 .btn-sm { padding: 7px 12px; font-size: 0.76rem; border-radius: 10px; }
+
+/* Settings Toggle Switch Row */
+.setting-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+}
+.setting-toggle-lbl {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.setting-toggle-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--border);
+  transition: 0.2s;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #ffffff;
+  transition: 0.2s;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.switch input:checked + .slider {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.switch input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* Onboarding Split Picker Chips */
+.onboard-lbl {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+.setup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.s-chip {
+  background: var(--alt);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.12s ease;
+}
+.s-chip.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 800;
+}
 
 /* Muscle Group / Day Tabs */
 .tabs-scroll {
@@ -643,6 +838,16 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </style>
 </head>
 <body>
+
+<!-- FROSTED GLASS STARTUP SPLASH SCREEN -->
+<div class="splash-overlay" id="splash-overlay" onclick="dismissSplash()">
+  <div class="splash-card">
+    <div class="splash-logo">EF</div>
+    <div class="splash-brand">Edge Fitness <span class="splash-vip">VIP</span></div>
+    <div class="splash-tag">Strength &amp; Performance Log</div>
+  </div>
+</div>
+
 <div class="wrap">
 
   <div class="header">
@@ -686,6 +891,12 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
           </div>
           <span class="wk-pill" id="home-progress-pill">Week 1 / 8</span>
         </div>
+      </div>
+
+      <div id="home-empty-splits" class="empty-splits-card" style="display:none;">
+        <h3 class="empty-splits-title">No Workout Splits Yet</h3>
+        <p class="empty-splits-sub">Choose the training days or muscle groups you want to track across your 8-week block.</p>
+        <button type="button" class="btn btn-primary" style="width:auto;" onclick="openModal('add-tab')">+ Add Your First Split</button>
       </div>
 
       <div class="split-choice-grid" id="home-split-cards"></div>
@@ -756,7 +967,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v2.3</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v2.4</div>
 </div>
 
 <!-- FLOATING SCREEN-LOCK-SAFE REST TIMER -->
@@ -779,13 +990,26 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   </div>
 </div>
 
-<!-- BOTTOM SHEET MODAL (NAME, SPLITS & RENAME EXERCISE) -->
+<!-- BOTTOM SHEET MODAL (ONBOARDING NAME + SPLITS, EDIT NAME, ADD/RENAME SPLIT, RENAME EXERCISE) -->
 <div class="modal-backdrop" id="modal-bg">
   <div class="modal-sheet">
     <h3 class="modal-title" id="modal-title">Add Split</h3>
     <p class="modal-desc" id="modal-desc" style="display:none;"></p>
     <div id="modal-name-wrap" style="display:none;">
       <input type="text" id="m-name-in" placeholder="Your Full Name (e.g. Sarah Mitchell)" autocomplete="name">
+    </div>
+    <div id="modal-onboard-splits-wrap" style="display:none;">
+      <div class="onboard-lbl">Choose Starting Splits (Tap to Select)</div>
+      <div class="setup-chips" id="setup-chips">
+        <button type="button" class="s-chip" data-split="Upper Body">Upper Body</button>
+        <button type="button" class="s-chip" data-split="Lower Body">Lower Body</button>
+        <button type="button" class="s-chip" data-split="Push">Push</button>
+        <button type="button" class="s-chip" data-split="Pull">Pull</button>
+        <button type="button" class="s-chip" data-split="Legs">Legs</button>
+        <button type="button" class="s-chip" data-split="Full Body">Full Body</button>
+        <button type="button" class="s-chip" data-split="Core &amp; Cardio">Core &amp; Cardio</button>
+      </div>
+      <input type="text" id="m-custom-split-in" placeholder="Optional custom split (e.g. Glutes &amp; Shoulders)">
     </div>
     <div id="modal-tab-wrap">
       <div class="preset-chips" id="preset-chips">
@@ -808,14 +1032,25 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   </div>
 </div>
 
-<!-- BOTTOM SHEET MODAL (PROFILE, BACKUP / TRANSFER, RECOVERY & HARD RESET) -->
+<!-- BOTTOM SHEET MODAL (PROFILE, SETTINGS, BACKUP / TRANSFER, RECOVERY & HARD RESET) -->
 <div class="modal-backdrop" id="bk-modal-bg">
   <div class="modal-sheet">
-    <h3 class="modal-title">Profile, Backup &amp; Transfer</h3>
-    <p class="modal-desc">Update your display name or save a .json backup file to iPhone Files / iCloud Drive.</p>
+    <h3 class="modal-title">Profile, Settings &amp; Backup</h3>
+    <p class="modal-desc">Customize your display name, rest timer, or save a .json backup file to iPhone Files / iCloud Drive.</p>
 
-    <div style="margin-bottom:12px;">
+    <div style="margin-bottom:10px;">
       <button type="button" class="btn btn-neutral" id="btn-edit-user-name" style="width:100%;">Edit Your Name (<span id="settings-name-lbl">Not Set</span>)</button>
+    </div>
+
+    <div class="setting-toggle-row">
+      <div>
+        <div class="setting-toggle-lbl">Rest Timer Bar</div>
+        <div class="setting-toggle-sub">Show floating rest countdown at bottom</div>
+      </div>
+      <label class="switch" aria-label="Toggle Rest Timer Bar">
+        <input type="checkbox" id="chk-timer-enabled" checked>
+        <span class="slider"></span>
+      </label>
     </div>
 
     <div class="bk-row" style="margin-top:0; margin-bottom:10px;">
@@ -860,7 +1095,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.3";
+var APP_VERSION = "v2.4";
 var DEFAULT_BRAND = "Edge Fitness & Strength";
 
 (function() {
@@ -868,6 +1103,28 @@ var DEFAULT_BRAND = "Edge Fitness & Strength";
   style.textContent = "@media (prefers-color-scheme: dark) { #view-home .card { background: rgba(20, 23, 31, 0.88) !important; } }";
   document.head.appendChild(style);
 })();
+
+// Frosted Glass Startup Splash Controller (2.3s auto-dismiss, or tap to skip)
+var splashDismissed = false;
+var splashTimer = null;
+
+function dismissSplash() {
+  if (splashDismissed) return;
+  splashDismissed = true;
+  if (splashTimer) clearTimeout(splashTimer);
+  var el = document.getElementById("splash-overlay");
+  if (el) {
+    el.classList.add("fade-out");
+    setTimeout(function() {
+      el.style.display = "none";
+      if (!String(profile.name || "").trim()) {
+        openModal("welcome-setup");
+      }
+    }, 460);
+  }
+}
+
+splashTimer = setTimeout(dismissSplash, 2300);
 
 // Dynamic Home Screen Icon
 (function() {
@@ -899,10 +1156,8 @@ if ("serviceWorker" in navigator) {
 var STORE_KEY = "edge_vip_workouts_v1";
 var profile = {
   name: "",
-  tabs: [
-    { name: "Upper Body", weekDates: {}, exercises: [] },
-    { name: "Lower Body", weekDates: {}, exercises: [] }
-  ],
+  timerEnabled: true,
+  tabs: [],
   archives: []
 };
 
@@ -933,6 +1188,20 @@ function getMonogram() {
   return n.slice(0, 2).toUpperCase();
 }
 
+function applyTimerSettingUI() {
+  var enabled = profile.timerEnabled !== false;
+  var dock = document.getElementById("timer-dock");
+  var chk = document.getElementById("chk-timer-enabled");
+  if (dock) dock.style.display = enabled ? "flex" : "none";
+  if (chk) chk.checked = enabled;
+  if (enabled) {
+    document.body.classList.remove("no-timer");
+  } else {
+    document.body.classList.add("no-timer");
+    stopRestTimer();
+  }
+}
+
 function applyIdentityUI() {
   var dispName = getDisplayName();
   document.title = dispName + " - Workout Tracker";
@@ -951,6 +1220,7 @@ function applyIdentityUI() {
     setLbl.textContent = String(profile.name || "").trim() || DEFAULT_BRAND;
   }
   updateGreeting();
+  applyTimerSettingUI();
 }
 
 // Live Date & Time-Based Greeting
@@ -982,18 +1252,20 @@ function save() {
 
 function normalizeToProfile(parsed) {
   if (!parsed) return null;
-  if (parsed && Array.isArray(parsed.tabs) && parsed.tabs.length > 0) {
+  if (parsed && Array.isArray(parsed.tabs)) {
     return {
       name: typeof parsed.name === "string" ? parsed.name.trim() : "",
+      timerEnabled: typeof parsed.timerEnabled === "boolean" ? parsed.timerEnabled : true,
       tabs: parsed.tabs,
       archives: Array.isArray(parsed.archives) ? parsed.archives : []
     };
   }
   if (Array.isArray(parsed) && parsed.length > 0) {
     var pick = parsed[0];
-    if (pick && Array.isArray(pick.tabs) && pick.tabs.length > 0) {
+    if (pick && Array.isArray(pick.tabs)) {
       return {
         name: typeof pick.name === "string" ? pick.name.trim() : "",
+        timerEnabled: true,
         tabs: pick.tabs,
         archives: Array.isArray(pick.archives) ? pick.archives : []
       };
@@ -1005,10 +1277,7 @@ function normalizeToProfile(parsed) {
 function profileHasContent(p) {
   if (!p || !Array.isArray(p.tabs)) return false;
   if (p.archives && p.archives.length > 0) return true;
-  for (var t = 0; t < p.tabs.length; t++) {
-    if (p.tabs[t].exercises && p.tabs[t].exercises.length > 0) return true;
-  }
-  if (p.tabs.length > 2) return true;
+  if (p.tabs.length > 0) return true;
   return false;
 }
 
@@ -1077,30 +1346,36 @@ function renderHome() {
   var wkNum = highestLoggedWeek();
   document.getElementById("home-progress-pill").textContent = "Week " + wkNum + " / 8";
 
+  var emptyBox = document.getElementById("home-empty-splits");
   var primaryHtml = "";
   var extraHtml = "";
   var primaryCount = 0;
 
-  for (var i = 0; i < profile.tabs.length; i++) {
-    var t = profile.tabs[i];
-    var exCount = t.exercises ? t.exercises.length : 0;
-    var lowName = (t.name || "").toLowerCase();
-    var isPrimary = (i < 2) || lowName.indexOf("upper") !== -1 || lowName.indexOf("lower") !== -1;
+  if (!profile.tabs || profile.tabs.length === 0) {
+    emptyBox.style.display = "block";
+  } else {
+    emptyBox.style.display = "none";
+    for (var i = 0; i < profile.tabs.length; i++) {
+      var t = profile.tabs[i];
+      var exCount = t.exercises ? t.exercises.length : 0;
+      var lowName = (t.name || "").toLowerCase();
+      var isPrimary = (i < 2) || lowName.indexOf("upper") !== -1 || lowName.indexOf("lower") !== -1;
 
-    if (isPrimary && primaryCount < 2) {
-      primaryCount++;
-      var subTag = lowName.indexOf("lower") !== -1 ? "Legs & Core Focus" : (lowName.indexOf("upper") !== -1 ? "Chest, Back & Arms" : "Training Split");
-      primaryHtml += "<button type='button' class='split-hero-btn' onclick='openSplitFromHome(" + i + ")'>" +
-                     "<div>" +
-                     "<div class='split-hero-eyebrow'>" + subTag + "</div>" +
-                     "<div class='split-hero-title'>" + esc(t.name) + "</div>" +
-                     "<div class='split-hero-meta'>" + exCount + " exercise" + (exCount === 1 ? "" : "s") + " &bull; Tap to log Week " + activeWeek + "</div>" +
-                     "</div>" +
-                     "<div class='split-hero-arrow'>&rarr;</div>" +
-                     "</button>";
-    } else {
-      extraHtml += "<button type='button' class='extra-split-pill' onclick='openSplitFromHome(" + i + ")'>" +
-                   esc(t.name) + " (" + exCount + ") &rarr;</button>";
+      if (isPrimary && primaryCount < 2) {
+        primaryCount++;
+        var subTag = lowName.indexOf("lower") !== -1 ? "Legs & Core Focus" : (lowName.indexOf("upper") !== -1 ? "Chest, Back & Arms" : "Training Split");
+        primaryHtml += "<button type='button' class='split-hero-btn' onclick='openSplitFromHome(" + i + ")'>" +
+                       "<div>" +
+                       "<div class='split-hero-eyebrow'>" + subTag + "</div>" +
+                       "<div class='split-hero-title'>" + esc(t.name) + "</div>" +
+                       "<div class='split-hero-meta'>" + exCount + " exercise" + (exCount === 1 ? "" : "s") + " &bull; Tap to log Week " + activeWeek + "</div>" +
+                       "</div>" +
+                       "<div class='split-hero-arrow'>&rarr;</div>" +
+                       "</button>";
+      } else {
+        extraHtml += "<button type='button' class='extra-split-pill' onclick='openSplitFromHome(" + i + ")'>" +
+                     esc(t.name) + " (" + exCount + ") &rarr;</button>";
+      }
     }
   }
 
@@ -1362,6 +1637,10 @@ function renderSingleExCard(ex, j, list, ssLabel) {
 }
 
 function renderCard() {
+  if (!profile.tabs || profile.tabs.length === 0) {
+    showView("home");
+    return;
+  }
   if (activeTabIdx >= profile.tabs.length) activeTabIdx = 0;
 
   var tHtml = "";
@@ -2236,39 +2515,55 @@ function esc(s) {
   return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-// Modal Logic (Name Onboarding, Splits & Rename Exercise)
+// Setup Split Chip Multi-Select Listeners
+var setupChips = document.getElementById("setup-chips").querySelectorAll(".s-chip");
+for (var sc = 0; sc < setupChips.length; sc++) {
+  setupChips[sc].onclick = function() {
+    this.classList.toggle("selected");
+  };
+}
+
+// Modal Logic (Welcome Name + Splits, Edit Name, Splits & Rename Exercise)
 function openModal(mode) {
   modalMode = mode;
   var bg = document.getElementById("modal-bg");
   var title = document.getElementById("modal-title");
   var desc = document.getElementById("modal-desc");
   var nameWrap = document.getElementById("modal-name-wrap");
+  var onboardSplitsWrap = document.getElementById("modal-onboard-splits-wrap");
   var tabWrap = document.getElementById("modal-tab-wrap");
   var exWrap = document.getElementById("modal-ex-wrap");
   var actions = document.getElementById("modal-actions");
   var cancelBtn = document.getElementById("m-cancel");
   var confirmBtn = document.getElementById("m-confirm");
   var nIn = document.getElementById("m-name-in");
+  var customSplitIn = document.getElementById("m-custom-split-in");
   var tIn = document.getElementById("m-tab-in");
   var eIn = document.getElementById("m-ex-in");
 
   desc.style.display = "none";
   nameWrap.style.display = "none";
+  onboardSplitsWrap.style.display = "none";
   tabWrap.style.display = "none";
   exWrap.style.display = "none";
   cancelBtn.style.display = "block";
   actions.style.gridTemplateColumns = "1fr 1.4fr";
   confirmBtn.textContent = "Save";
 
-  if (mode === "welcome-name") {
+  if (mode === "welcome-setup") {
     title.textContent = "Welcome to Edge Fitness VIP";
-    desc.textContent = "Enter your name below to personalize your workout tracker and 8-week progress reports.";
+    desc.textContent = "Enter your name and pick the workout splits you want to start with.";
     desc.style.display = "block";
     nameWrap.style.display = "block";
+    onboardSplitsWrap.style.display = "block";
     nIn.value = "";
+    customSplitIn.value = "";
+    for (var i = 0; i < setupChips.length; i++) {
+      setupChips[i].classList.remove("selected");
+    }
     cancelBtn.style.display = "none";
     actions.style.gridTemplateColumns = "1fr";
-    confirmBtn.textContent = "Get Started";
+    confirmBtn.textContent = "Start Training";
   } else if (mode === "edit-name") {
     title.textContent = "Edit Your Name";
     desc.textContent = "Leave blank to display Edge Fitness & Strength.";
@@ -2292,7 +2587,7 @@ function openModal(mode) {
 
   bg.className = "modal-backdrop open";
   setTimeout(function() {
-    if (mode === "welcome-name" || mode === "edit-name") nIn.focus();
+    if (mode === "welcome-setup" || mode === "edit-name") nIn.focus();
     else if (mode === "rename-ex") eIn.focus();
     else tIn.focus();
   }, 60);
@@ -2316,21 +2611,42 @@ for (var k = 0; k < chips.length; k++) {
 
 document.getElementById("m-cancel").onclick = closeModal;
 document.getElementById("modal-bg").onclick = function(e) {
-  if (e.target === this && modalMode !== "welcome-name") closeModal();
+  if (e.target === this && modalMode !== "welcome-setup") closeModal();
 };
 
 function submitModal() {
   var nName = document.getElementById("m-name-in").value.trim();
+  var customSplit = document.getElementById("m-custom-split-in").value.trim();
   var tName = document.getElementById("m-tab-in").value.trim();
   var eName = document.getElementById("m-ex-in").value.trim();
 
-  if (modalMode === "welcome-name") {
-    if (!nName) return;
+  if (modalMode === "welcome-setup") {
+    if (!nName) {
+      document.getElementById("m-name-in").focus();
+      return;
+    }
     profile.name = nName;
+
+    var chosenSplits = [];
+    for (var s = 0; s < setupChips.length; s++) {
+      if (setupChips[s].classList.contains("selected")) {
+        chosenSplits.push(setupChips[s].getAttribute("data-split"));
+      }
+    }
+    if (customSplit && chosenSplits.indexOf(customSplit) === -1) {
+      chosenSplits.push(customSplit);
+    }
+
+    if (chosenSplits.length > 0 && profile.tabs.length === 0) {
+      for (var c = 0; c < chosenSplits.length; c++) {
+        profile.tabs.push({ name: chosenSplits[c], weekDates: {}, exercises: [] });
+      }
+    }
+
     save();
     applyIdentityUI();
     closeModal();
-    if (currentView === "home") renderHome();
+    renderHome();
   } else if (modalMode === "edit-name") {
     profile.name = nName;
     save();
@@ -2357,7 +2673,7 @@ function submitModal() {
 
 document.getElementById("m-confirm").onclick = submitModal;
 
-["m-name-in", "m-tab-in", "m-ex-in"].forEach(function(id) {
+["m-name-in", "m-custom-split-in", "m-tab-in", "m-ex-in"].forEach(function(id) {
   document.getElementById(id).addEventListener("keydown", function(e) {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -2373,7 +2689,7 @@ document.getElementById("new-ex-name").addEventListener("keydown", function(e) {
   }
 });
 
-// Settings / Backup, Storage Recovery Scan, File Export/Import & Hard Reset
+// Settings / Backup, Timer Toggle, Storage Recovery Scan, File Export/Import & Hard Reset
 function resetDangerUI() {
   document.getElementById("reset-box").style.display = "none";
   document.getElementById("btn-show-reset").style.display = "block";
@@ -2385,8 +2701,14 @@ document.getElementById("btn-open-settings").onclick = function() {
   document.getElementById("bk-msg").textContent = "";
   document.getElementById("storage-scan-list").style.display = "none";
   document.getElementById("settings-name-lbl").textContent = String(profile.name || "").trim() || DEFAULT_BRAND;
+  document.getElementById("chk-timer-enabled").checked = profile.timerEnabled !== false;
   resetDangerUI();
   document.getElementById("bk-modal-bg").className = "modal-backdrop open";
+};
+document.getElementById("chk-timer-enabled").onchange = function() {
+  profile.timerEnabled = this.checked;
+  save();
+  applyTimerSettingUI();
 };
 document.getElementById("btn-edit-user-name").onclick = function() {
   document.getElementById("bk-modal-bg").className = "modal-backdrop";
@@ -2586,10 +2908,8 @@ document.getElementById("btn-exec-reset").onclick = function() {
   if (document.getElementById("reset-confirm-in").value.trim().toUpperCase() !== "RESET") return;
   profile = {
     name: "",
-    tabs: [
-      { name: "Upper Body", weekDates: {}, exercises: [] },
-      { name: "Lower Body", weekDates: {}, exercises: [] }
-    ],
+    timerEnabled: true,
+    tabs: [],
     archives: []
   };
   activeTabIdx = 0;
@@ -2601,7 +2921,7 @@ document.getElementById("btn-exec-reset").onclick = function() {
   document.getElementById("bk-modal-bg").className = "modal-backdrop";
   resetDangerUI();
   showView("home");
-  openModal("welcome-name");
+  openModal("welcome-setup");
 };
 
 // Navigation & Actions
@@ -2620,11 +2940,15 @@ document.getElementById("btn-open-review").onclick = function() {
 };
 
 document.getElementById("btn-del-tab").onclick = function() {
-  if (profile.tabs.length <= 1) { alert("You need at least one split tab."); return; }
   if (!confirm("Remove the '" + profile.tabs[activeTabIdx].name + "' tab?")) return;
   profile.tabs.splice(activeTabIdx, 1);
   activeTabIdx = 0;
-  save(); renderCard();
+  save();
+  if (profile.tabs.length === 0) {
+    showView("home");
+  } else {
+    renderCard();
+  }
 };
 
 document.getElementById("btn-add-ex").onclick = function() {
@@ -2689,10 +3013,6 @@ document.getElementById("btn-new-block").onclick = function() {
 
 activeWeek = highestLoggedWeek();
 showView("home");
-
-if (!String(profile.name || "").trim()) {
-  openModal("welcome-name");
-}
 </script>
 </body>
 </html>
