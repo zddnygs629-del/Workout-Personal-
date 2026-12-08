@@ -16,7 +16,7 @@
   --accent: #0071e3; --accent-soft: rgba(0,113,227,0.11);
   --ss: #7c3aed; --ss-soft: rgba(124,58,237,0.10); --ss-border: rgba(124,58,237,0.28);
   --ok: #16a34a; --ok-soft: rgba(22,163,74,0.12);
-  --gold: #b45309; --gold-soft: rgba(245,158,11,0.15);
+  --gold: #b45309; --gold-vip: #d97706; --gold-soft: rgba(245,158,11,0.15);
   --del: #dc2626; --del-soft: rgba(220,38,38,0.10);
   --shadow: 0 8px 24px rgba(15,23,42,0.05);
   --wm-color: rgba(15, 23, 42, 0.045);
@@ -28,7 +28,7 @@
     --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.18);
     --ss: #a78bfa; --ss-soft: rgba(167,139,250,0.14); --ss-border: rgba(167,139,250,0.32);
     --ok: #22c55e; --ok-soft: rgba(34,197,94,0.16);
-    --gold: #fbbf24; --gold-soft: rgba(251,191,36,0.16);
+    --gold: #fbbf24; --gold-vip: #fbbf24; --gold-soft: rgba(251,191,36,0.16);
     --del: #f87171; --del-soft: rgba(248,113,113,0.15);
     --shadow: 0 8px 24px rgba(0,0,0,0.35);
     --wm-color: rgba(255, 255, 255, 0.04);
@@ -104,6 +104,7 @@ body {
 }
 .brand-main { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--brand); line-height: 1.15; }
 .brand-sub { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.vip-gold { color: var(--gold-vip); font-weight: 900; }
 .hdr-actions { display: flex; align-items: center; gap: 8px; }
 .cog-btn {
   width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
@@ -456,7 +457,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 }
 .rev-eyebrow {
   font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
-  color: #93c5fd; margin-bottom: 4px;
+  color: #fbbf24; margin-bottom: 4px;
 }
 .rev-title {
   font-size: 1.42rem; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 14px;
@@ -467,6 +468,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0;
 }
 .share-btn:active { transform: scale(0.96); }
+.share-btn:disabled { opacity: 0.6; cursor: wait; }
 .rev-kpis {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
 }
@@ -585,8 +587,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div class="brand-row" onclick="showView('home')" title="Back to Home Screen">
       <div class="brand-mark">CW</div>
       <div>
-        <div class="brand-main">Mr Caleb Williams</div>
-        <div class="brand-sub">Edge Fitness VIP Account</div>
+        <div class="brand-main">Caleb Williams</div>
+        <div class="brand-sub">Edge Fitness <span class="vip-gold">VIP</span></div>
       </div>
     </div>
     <div class="hdr-actions">
@@ -692,7 +694,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Mr Caleb Williams &bull; Edge Fitness VIP &bull; v2.1</div>
+  <div class="footer" id="offline-lbl">Caleb Williams &bull; Edge Fitness VIP &bull; v2.2</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (SPLITS & RENAME EXERCISE) -->
@@ -768,9 +770,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.1";
+var APP_VERSION = "v2.2";
 
-// Adjust translucent card styling in dark mode for Home Screen watermark clarity
 (function() {
   var style = document.createElement("style");
   style.textContent = "@media (prefers-color-scheme: dark) { #view-home .card { background: rgba(20, 23, 31, 0.88) !important; } }";
@@ -789,18 +790,18 @@ var APP_VERSION = "v2.1";
     ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
     ctx.font = "800 54px -apple-system, sans-serif";
     ctx.fillText("EF", 90, 96);
-    ctx.fillStyle = "rgba(255,255,255,0.82)";
-    ctx.font = "700 20px -apple-system, sans-serif";
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "800 20px -apple-system, sans-serif";
     ctx.fillText("VIP LOG", 90, 128);
     document.getElementById("apple-icon").href = cv.toDataURL("image/png");
   } catch (e) {}
 })();
 
-document.getElementById("offline-lbl").textContent = "Mr Caleb Williams • Edge Fitness VIP • " + APP_VERSION;
+document.getElementById("offline-lbl").textContent = "Caleb Williams • Edge Fitness VIP • " + APP_VERSION;
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").then(function() {
-    document.getElementById("offline-lbl").textContent = "Mr Caleb Williams • Offline Ready • " + APP_VERSION;
+    document.getElementById("offline-lbl").textContent = "Caleb Williams • Offline Ready • " + APP_VERSION;
   }).catch(function() {});
 }
 
@@ -838,7 +839,7 @@ var activeWeek = 1;
 var modalMode = "";
 var renameExIdx = -1;
 var focusedSetMap = {};
-var lastShareText = "";
+var lastReportData = null;
 
 function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); } catch (e) {}
@@ -882,7 +883,6 @@ function profileHasContent(p) {
   return false;
 }
 
-// Load current store OR auto-recover from any legacy localStorage key
 (function initLoadAndRecover() {
   var loaded = null;
   try {
@@ -1301,16 +1301,12 @@ function openReview(tabsSource, labelTitle) {
   var totalTracked = 0;
   var bestWin = null;
   var splitSectionsHtml = "";
-  var shareLines = [
-    "CALEB WILLIAMS — EDGE FITNESS VIP",
-    labelTitle,
-    ""
-  ];
+  var structuredSplits = [];
 
   for (var t = 0; t < tabsSource.length; t++) {
     var tab = tabsSource[t];
     var rowsHtml = "";
-    var tabShareLines = [];
+    var splitItems = [];
 
     for (var e = 0; e < tab.exercises.length; e++) {
       var ex = tab.exercises[e];
@@ -1470,23 +1466,37 @@ function openReview(tabsSource, labelTitle) {
                   "<div class='bar-track'><div class='bar-base' style='width:" + baseRatio + "%'></div><div class='bar-gain' style='width:" + gainRatio + "%'></div></div>" +
                   "</div>";
 
-      tabShareLines.push("• " + ex.name + ": " + startStr + " → " + peakStr + " [" + deltaTxt + "]");
+      splitItems.push({
+        name: ex.name,
+        startStr: startStr,
+        peakStr: peakStr,
+        deltaTxt: deltaTxt,
+        isImproved: isImproved,
+        baseRatio: baseRatio,
+        gainRatio: gainRatio
+      });
     }
 
     if (rowsHtml) {
       splitSectionsHtml += "<div class='rev-split-hdr'>" + esc(tab.name) + "</div>" + rowsHtml;
-      shareLines.push(tab.name.toUpperCase());
-      shareLines = shareLines.concat(tabShareLines);
-      shareLines.push("");
+      structuredSplits.push({
+        splitName: tab.name,
+        items: splitItems
+      });
     }
   }
 
   var weeksDone = Object.keys(activeWeeksMap).length;
-  shareLines.splice(2, 0, "Weeks Active: " + weeksDone + "/8 | Sets Logged: " + totalSets + " | Lifts Up: " + improvedCount + "/" + totalTracked);
-  if (bestWin) {
-    shareLines.splice(3, 0, "Top Progress Jump: " + bestWin.name + " (" + bestWin.summary + ", +" + bestWin.pct + "%)");
-  }
-  lastShareText = shareLines.join("\n").trim();
+  lastReportData = {
+    clientName: profile.name || "Caleb Williams",
+    labelTitle: labelTitle,
+    weeksDone: weeksDone,
+    totalSets: totalSets,
+    improvedCount: improvedCount,
+    totalTracked: totalTracked,
+    bestWin: bestWin,
+    splits: structuredSplits
+  };
 
   var winHtml = "";
   if (bestWin) {
@@ -1502,7 +1512,7 @@ function openReview(tabsSource, labelTitle) {
                  "<div class='rev-top-bar'>" +
                  "<div><div class='rev-eyebrow'>Edge Fitness VIP &bull; 8-Week Report</div>" +
                  "<h2 class='rev-title'>" + esc(labelTitle) + "</h2></div>" +
-                 "<button type='button' class='share-btn' id='btn-share-review' onclick='shareReviewReport()'>Share Report</button>" +
+                 "<button type='button' class='share-btn' id='btn-share-review' onclick='shareReviewReport()'>Share PNG</button>" +
                  "</div>" +
                  "<div class='rev-kpis'>" +
                  "<div class='kpi-box'><div class='kpi-num'>" + weeksDone + "/8</div><div class='kpi-lbl'>Weeks Active</div></div>" +
@@ -1515,22 +1525,326 @@ function openReview(tabsSource, labelTitle) {
   showView("review");
 }
 
-function shareReviewReport() {
-  if (!lastShareText) return;
-  var btn = document.getElementById("btn-share-review");
-  if (navigator.share) {
-    navigator.share({
-      title: "8-Week Progress Report",
-      text: lastShareText
-    }).catch(function() {});
-  } else if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(lastShareText).then(function() {
-      if (btn) {
-        btn.textContent = "Copied!";
-        setTimeout(function() { btn.textContent = "Share Report"; }, 2000);
-      }
-    }).catch(function() {});
+// Canvas Drawing Helpers for High-Resolution 8-Week PNG Report Card
+function drawRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function fitCanvasText(ctx, text, maxWidth) {
+  var str = String(text || "");
+  if (ctx.measureText(str).width <= maxWidth) return str;
+  while (str.length > 3 && ctx.measureText(str + "…").width > maxWidth) {
+    str = str.slice(0, -1);
   }
+  return str + "…";
+}
+
+function buildReportPngBlob(data) {
+  return new Promise(function(resolve) {
+    var W = 900;
+    var PAD = 44;
+    var innerW = W - PAD * 2;
+
+    // Pre-calculate dynamic canvas height
+    var headerH = 265;
+    var bodyH = 36;
+    if (data.bestWin) bodyH += 108;
+
+    for (var s = 0; s < data.splits.length; s++) {
+      bodyH += 46; // Split header
+      bodyH += data.splits[s].items.length * 102;
+      bodyH += 14;
+    }
+    if (data.splits.length === 0) bodyH += 90;
+    var footerH = 74;
+    var H = headerH + bodyH + footerH;
+
+    var scale = 2;
+    var cv = document.createElement("canvas");
+    cv.width = W * scale;
+    cv.height = H * scale;
+    var ctx = cv.getContext("2d");
+    ctx.scale(scale, scale);
+
+    var fontStack = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif";
+
+    // Page background
+    ctx.fillStyle = "#f1f5f9";
+    ctx.fillRect(0, 0, W, H);
+
+    // Top Dark Hero Banner
+    var heroGrad = ctx.createLinearGradient(0, 0, W, headerH);
+    heroGrad.addColorStop(0, "#111827");
+    heroGrad.addColorStop(0.65, "#1f2937");
+    heroGrad.addColorStop(1, "#0f172a");
+    ctx.fillStyle = heroGrad;
+    ctx.fillRect(0, 0, W, headerH);
+
+    // Subtle EF Watermark in Hero
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+    ctx.font = "900 185px " + fontStack;
+    ctx.textAlign = "right";
+    ctx.fillText("EF", W - 32, 185);
+    ctx.restore();
+
+    // Brand Eyebrow
+    ctx.textAlign = "left";
+    ctx.font = "800 17px " + fontStack;
+    ctx.fillStyle = "#fbbf24";
+    ctx.fillText("EDGE FITNESS VIP  •  8-WEEK PROGRESS REPORT", PAD, 54);
+
+    // Client Name & Block Title
+    ctx.font = "900 38px " + fontStack;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(fitCanvasText(ctx, data.clientName, innerW), PAD, 102);
+
+    ctx.font = "600 20px " + fontStack;
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText(fitCanvasText(ctx, data.labelTitle, innerW), PAD, 134);
+
+    // 3 KPI Tiles
+    var kpiGap = 16;
+    var kpiW = (innerW - kpiGap * 2) / 3;
+    var kpiY = 158;
+    var kpiH = 84;
+    var kpis = [
+      { num: data.weeksDone + "/8", lbl: "WEEKS ACTIVE" },
+      { num: String(data.totalSets), lbl: "SETS LOGGED" },
+      { num: data.improvedCount + "/" + data.totalTracked, lbl: "LIFTS UP" }
+    ];
+
+    for (var k = 0; k < kpis.length; k++) {
+      var kx = PAD + k * (kpiW + kpiGap);
+      drawRoundRect(ctx, kx, kpiY, kpiW, kpiH, 16);
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.font = "900 30px " + fontStack;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(kpis[k].num, kx + kpiW / 2, kpiY + 42);
+
+      ctx.font = "700 13px " + fontStack;
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText(kpis[k].lbl, kx + kpiW / 2, kpiY + 66);
+    }
+
+    var curY = headerH + 28;
+
+    // Biggest Strength Jump Spotlight
+    if (data.bestWin) {
+      drawRoundRect(ctx, PAD, curY, innerW, 88, 18);
+      ctx.fillStyle = "#fef3c7";
+      ctx.fill();
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.font = "900 14px " + fontStack;
+      ctx.fillStyle = "#b45309";
+      ctx.fillText("BIGGEST PROGRESS JUMP", PAD + 22, curY + 32);
+
+      ctx.font = "800 22px " + fontStack;
+      ctx.fillStyle = "#0f172a";
+      var winLine = data.bestWin.name + "  (" + data.bestWin.summary + ")";
+      ctx.fillText(fitCanvasText(ctx, winLine, innerW - 165), PAD + 22, curY + 64);
+
+      // Gold Percentage Pill
+      var badgeW = 104;
+      var badgeH = 44;
+      var badgeX = PAD + innerW - badgeW - 20;
+      var badgeY = curY + 22;
+      drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 12);
+      ctx.fillStyle = "#d97706";
+      ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.font = "900 21px " + fontStack;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("+" + data.bestWin.pct + "%", badgeX + badgeW / 2, badgeY + 29);
+
+      curY += 108;
+    }
+
+    // Exercise Rows per Split
+    for (var sp = 0; sp < data.splits.length; sp++) {
+      var split = data.splits[sp];
+
+      ctx.textAlign = "left";
+      ctx.font = "900 17px " + fontStack;
+      ctx.fillStyle = "#475569";
+      ctx.fillText(split.splitName.toUpperCase(), PAD + 4, curY + 26);
+      curY += 42;
+
+      for (var it = 0; it < split.items.length; it++) {
+        var item = split.items[it];
+        var cardH = 88;
+        drawRoundRect(ctx, PAD, curY, innerW, cardH, 16);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(15,23,42,0.08)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Delta Pill (measure first to protect title width)
+        ctx.font = "800 15px " + fontStack;
+        var dTxtW = ctx.measureText(item.deltaTxt).width;
+        var pillW = dTxtW + 24;
+        var pillH = 28;
+        var pillX = PAD + innerW - pillW - 18;
+        var pillY = curY + 14;
+
+        drawRoundRect(ctx, pillX, pillY, pillW, pillH, 8);
+        ctx.fillStyle = item.isImproved ? "#dcfce7" : "#f1f5f9";
+        ctx.fill();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = item.isImproved ? "#15803d" : "#64748b";
+        ctx.fillText(item.deltaTxt, pillX + pillW / 2, pillY + 19);
+
+        // Exercise Title
+        ctx.textAlign = "left";
+        ctx.font = "800 20px " + fontStack;
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText(fitCanvasText(ctx, item.name, innerW - pillW - 46), PAD + 18, curY + 34);
+
+        // Start -> Peak Line
+        ctx.font = "600 16px " + fontStack;
+        ctx.fillStyle = "#475569";
+        var subStats = "Start: " + item.startStr + "   →   Peak: " + item.peakStr;
+        ctx.fillText(fitCanvasText(ctx, subStats, innerW - 36), PAD + 18, curY + 60);
+
+        // Progress Bar Track
+        var barX = PAD + 18;
+        var barY = curY + 71;
+        var barW = innerW - 36;
+        var barH = 7;
+        drawRoundRect(ctx, barX, barY, barW, barH, 4);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fill();
+
+        var baseW = Math.round(barW * (item.baseRatio / 100));
+        var gainW = Math.round(barW * (item.gainRatio / 100));
+        if (baseW > 0) {
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillRect(barX, barY, baseW, barH);
+        }
+        if (gainW > 0) {
+          ctx.fillStyle = "#16a34a";
+          ctx.fillRect(barX + baseW, barY, gainW, barH);
+        }
+
+        curY += 102;
+      }
+      curY += 14;
+    }
+
+    if (data.splits.length === 0) {
+      ctx.textAlign = "center";
+      ctx.font = "600 18px " + fontStack;
+      ctx.fillStyle = "#64748b";
+      ctx.fillText("No logged sets in this block yet.", W / 2, curY + 42);
+      curY += 90;
+    }
+
+    // Footer Branding
+    ctx.textAlign = "center";
+    ctx.font = "700 15px " + fontStack;
+    ctx.fillStyle = "#64748b";
+    ctx.fillText("Edge Fitness & Strength  •  Edge Fitness VIP", W / 2, H - 30);
+
+    cv.toBlob(function(blob) {
+      resolve(blob);
+    }, "image/png");
+  });
+}
+
+function buildCleanFallbackText(data) {
+  var lines = [
+    "Edge Fitness VIP — 8-Week Progress Report",
+    data.clientName + " • " + data.labelTitle,
+    "",
+    "Summary",
+    "• Weeks Active: " + data.weeksDone + "/8",
+    "• Total Sets: " + data.totalSets,
+    "• Lifts Up: " + data.improvedCount + "/" + data.totalTracked
+  ];
+  if (data.bestWin) {
+    lines.push("", "Biggest Progress Jump", "• " + data.bestWin.name + ": " + data.bestWin.summary + " (+" + data.bestWin.pct + "%)");
+  }
+  for (var s = 0; s < data.splits.length; s++) {
+    lines.push("", data.splits[s].splitName);
+    for (var i = 0; i < data.splits[s].items.length; i++) {
+      var it = data.splits[s].items[i];
+      lines.push("• " + it.name + ": " + it.startStr + " → " + it.peakStr + " (" + it.deltaTxt + ")");
+    }
+  }
+  return lines.join("\n");
+}
+
+function shareReviewReport() {
+  if (!lastReportData) return;
+  var btn = document.getElementById("btn-share-review");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Creating PNG...";
+  }
+
+  buildReportPngBlob(lastReportData).then(function(blob) {
+    var fileName = "Edge-Fitness-8-Week-Report.png";
+    var file = blob ? new File([blob], fileName, { type: "image/png" }) : null;
+
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({
+        title: "8-Week Progress Report",
+        files: [file]
+      }).catch(function() {});
+    }
+
+    // Fallback: download PNG directly + copy clean text summary
+    if (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+    }
+    var txt = buildCleanFallbackText(lastReportData);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function() {});
+    }
+    if (btn) {
+      btn.textContent = "Saved PNG!";
+      setTimeout(function() {
+        btn.disabled = false;
+        btn.textContent = "Share PNG";
+      }, 2200);
+      return;
+    }
+  }).finally(function() {
+    if (btn && btn.textContent === "Creating PNG...") {
+      btn.disabled = false;
+      btn.textContent = "Share PNG";
+    }
+  });
 }
 
 function openArchiveReview(archIdx) {
@@ -1601,8 +1915,7 @@ function bumpActiveWeight(exIdx, delta) {
 
 function addSet(exIdx) {
   var sets = getWeekSets(profile.tabs[activeTabIdx].exercises[exIdx], activeWeek);
-  var prev = sets[sets.length - 1];
-  sets.push({ w: prev ? prev.w : "", r: prev ? prev.r : "" });
+  sets.push({ w: "", r: "" });
   focusedSetMap[exIdx] = sets.length - 1;
   save(); renderCard();
 }
