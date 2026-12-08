@@ -1,4 +1,4 @@
-var CACHE_NAME = "caleb-workouts-v2.2";
+var CACHE_NAME = "caleb-workouts-v2.4";
 var ASSETS = [
   "./",
   "./index.html",
