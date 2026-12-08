@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Workouts">
 <link id="apple-icon" rel="apple-touch-icon" href="">
-<title>Caleb Williams - Workout Tracker</title>
+<title>Edge Fitness &amp; Strength - Workout Tracker</title>
 <style>
 :root {
   --bg: #f2f4f8; --surface: #ffffff; --alt: #f8fafc; --border: rgba(15,23,42,0.08);
@@ -38,7 +38,7 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
   background: var(--bg); color: var(--text); margin: 0;
-  padding: calc(16px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+  padding: calc(16px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom));
   display: flex; flex-direction: column; align-items: center;
   min-height: 100dvh;
 }
@@ -96,16 +96,19 @@ body {
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   margin-bottom: 16px; padding: 0 2px;
 }
-.brand-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.brand-row { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
 .brand-mark {
   width: 38px; height: 38px; border-radius: 11px; background: #27272a; color: #fff;
   display: flex; align-items: center; justify-content: center;
   font-weight: 900; font-size: 0.95rem; letter-spacing: -0.02em; flex-shrink: 0;
 }
-.brand-main { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--brand); line-height: 1.15; }
+.brand-main {
+  font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; color: var(--brand);
+  line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .brand-sub { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
 .vip-gold { color: var(--gold-vip); font-weight: 900; }
-.hdr-actions { display: flex; align-items: center; gap: 8px; }
+.hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .cog-btn {
   width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
   border: 1px solid var(--border); color: var(--muted);
@@ -139,8 +142,8 @@ body {
   letter-spacing: 0.06em; color: var(--accent); margin-bottom: 3px;
 }
 .greet-title {
-  font-size: 1.38rem; font-weight: 800; letter-spacing: -0.025em;
-  margin: 0; line-height: 1.2;
+  font-size: 1.32rem; font-weight: 800; letter-spacing: -0.025em;
+  margin: 0; line-height: 1.22;
 }
 .wk-pill {
   background: var(--accent-soft); color: var(--accent); font-size: 0.72rem;
@@ -303,7 +306,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   font-size: 0.74rem; font-weight: 700; color: var(--accent);
 }
 
-/* Exercise Cards & Multi-Exercise Superset / Tri-Set Grouping */
+/* Exercise Cards & Multi-Exercise Superset / Tri-Set / Giant Set Grouping */
 .ss-group {
   border: 1.5px solid var(--ss-border);
   background: var(--ss-soft);
@@ -333,37 +336,40 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 }
 .ss-group .ex-card { margin-bottom: 8px; }
 .ex-top {
-  display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  margin-bottom: 6px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  margin-bottom: 7px;
 }
-.ex-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.ex-title-wrap {
+  display: flex; align-items: flex-start; gap: 6px; min-width: 0; flex: 1;
+}
 .ss-pill {
   background: var(--ss-soft); color: var(--ss); border: 1px solid var(--ss-border);
   font-size: 0.64rem; font-weight: 900; padding: 2px 6px; border-radius: 6px;
-  letter-spacing: 0.04em; flex-shrink: 0;
+  letter-spacing: 0.04em; flex-shrink: 0; margin-top: 2px;
 }
 .ex-name-btn {
   background: none; border: none; padding: 0; margin: 0;
-  font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em;
+  font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25;
   color: var(--text); text-align: left; cursor: pointer; font-family: inherit;
   display: inline-flex; align-items: center; gap: 5px; min-width: 0;
+  word-break: break-word;
 }
 .ex-name-btn .pencil { font-size: 0.7rem; color: var(--muted); opacity: 0.55; flex-shrink: 0; }
 .ex-ctrls { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
 .mv-btn {
   background: none; border: none; color: var(--muted); font-size: 0.85rem;
-  font-weight: 800; padding: 3px 6px; cursor: pointer;
+  font-weight: 800; padding: 3px 5px; cursor: pointer;
 }
 .ss-link-btn {
   background: var(--alt); border: 1px solid var(--border); color: var(--ss);
-  font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 7px;
-  cursor: pointer; font-family: inherit; margin-right: 2px;
+  font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
 }
 .ss-link-btn.active-link {
-  background: var(--ss-soft); border-color: var(--ss-border);
+  background: var(--del-soft); border-color: rgba(220,38,38,0.25); color: var(--del);
 }
 
-/* Exercise Mode Pill */
+/* Exercise Mode & Linking Action Row */
 .ex-meta-row {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   margin-bottom: 8px;
@@ -427,7 +433,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 }
 .ex-del {
   background: none; border: none; color: var(--muted); font-size: 1.1rem;
-  font-weight: 800; padding: 2px 6px; cursor: pointer;
+  font-weight: 800; padding: 2px 5px; cursor: pointer;
 }
 
 .add-ex-row {
@@ -445,6 +451,62 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   display: flex; justify-content: space-between; align-items: center; cursor: pointer;
 }
 .arch-item:active { border-color: var(--accent); }
+
+/* Floating Rest Timer Dock */
+.timer-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 9px 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  .timer-dock {
+    background: rgba(20, 23, 31, 0.92);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  }
+}
+.timer-dock.done {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.tmr-left {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.tmr-clock {
+  font-size: 1.12rem; font-weight: 900; font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em; color: var(--text); min-width: 48px;
+}
+.timer-dock.running .tmr-clock { color: var(--accent); }
+.timer-dock.done .tmr-clock { color: var(--ok); }
+.tmr-presets, .tmr-ctrls {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end;
+}
+.tmr-chip {
+  background: var(--alt); border: 1px solid var(--border); color: var(--text);
+  border-radius: 9px; padding: 6px 9px; font-size: 0.74rem; font-weight: 800;
+  cursor: pointer; font-family: inherit;
+}
+.tmr-chip:active { background: var(--accent-soft); color: var(--accent); }
+.tmr-chip.primary {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.tmr-chip.stop {
+  background: var(--del-soft); border-color: rgba(220,38,38,0.25); color: var(--del);
+}
 
 /* 8-Week Final Progress Review Dashboard */
 .rev-hero {
@@ -585,9 +647,9 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 
   <div class="header">
     <div class="brand-row" onclick="showView('home')" title="Back to Home Screen">
-      <div class="brand-mark">CW</div>
-      <div>
-        <div class="brand-main">Caleb Williams</div>
+      <div class="brand-mark" id="brand-mark">EF</div>
+      <div style="min-width:0;">
+        <div class="brand-main" id="brand-main">Edge Fitness &amp; Strength</div>
         <div class="brand-sub">Edge Fitness <span class="vip-gold">VIP</span></div>
       </div>
     </div>
@@ -620,7 +682,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
         <div class="greet-wrap" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
           <div>
             <div class="greet-date" id="home-date"></div>
-            <h1 class="greet-title" id="home-greeting">Good Morning, Caleb!</h1>
+            <h1 class="greet-title" id="home-greeting">Good Morning, Edge Fitness &amp; Strength!</h1>
           </div>
           <span class="wk-pill" id="home-progress-pill">Week 1 / 8</span>
         </div>
@@ -694,13 +756,37 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Caleb Williams &bull; Edge Fitness VIP &bull; v2.2</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v2.3</div>
 </div>
 
-<!-- BOTTOM SHEET MODAL (SPLITS & RENAME EXERCISE) -->
+<!-- FLOATING SCREEN-LOCK-SAFE REST TIMER -->
+<div class="timer-dock" id="timer-dock">
+  <div class="tmr-left">
+    <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Rest</span>
+    <span class="tmr-clock" id="tmr-clock">0:00</span>
+  </div>
+  <div class="tmr-presets" id="tmr-presets">
+    <button type="button" class="tmr-chip" onclick="startRestTimer(60)">60s</button>
+    <button type="button" class="tmr-chip" onclick="startRestTimer(90)">90s</button>
+    <button type="button" class="tmr-chip" onclick="startRestTimer(120)">2m</button>
+    <button type="button" class="tmr-chip" onclick="startRestTimer(180)">3m</button>
+  </div>
+  <div class="tmr-ctrls" id="tmr-ctrls" style="display:none;">
+    <button type="button" class="tmr-chip" onclick="adjustRestTimer(-15)">-15s</button>
+    <button type="button" class="tmr-chip" onclick="adjustRestTimer(15)">+15s</button>
+    <button type="button" class="tmr-chip primary" id="tmr-toggle-btn" onclick="toggleRestTimer()">Pause</button>
+    <button type="button" class="tmr-chip stop" onclick="stopRestTimer()">Reset</button>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET MODAL (NAME, SPLITS & RENAME EXERCISE) -->
 <div class="modal-backdrop" id="modal-bg">
   <div class="modal-sheet">
     <h3 class="modal-title" id="modal-title">Add Split</h3>
+    <p class="modal-desc" id="modal-desc" style="display:none;"></p>
+    <div id="modal-name-wrap" style="display:none;">
+      <input type="text" id="m-name-in" placeholder="Your Full Name (e.g. Sarah Mitchell)" autocomplete="name">
+    </div>
     <div id="modal-tab-wrap">
       <div class="preset-chips" id="preset-chips">
         <button type="button" class="p-chip">Upper Body</button>
@@ -715,18 +801,22 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="modal-ex-wrap" style="display:none;">
       <input type="text" id="m-ex-in" placeholder="Exercise Name">
     </div>
-    <div class="modal-actions">
+    <div class="modal-actions" id="modal-actions">
       <button type="button" class="btn btn-neutral" id="m-cancel">Cancel</button>
       <button type="button" class="btn btn-primary" id="m-confirm">Save</button>
     </div>
   </div>
 </div>
 
-<!-- BOTTOM SHEET MODAL (BACKUP / TRANSFER, RECOVERY & HARD RESET) -->
+<!-- BOTTOM SHEET MODAL (PROFILE, BACKUP / TRANSFER, RECOVERY & HARD RESET) -->
 <div class="modal-backdrop" id="bk-modal-bg">
   <div class="modal-sheet">
-    <h3 class="modal-title">Backup, Recovery &amp; Transfer</h3>
-    <p class="modal-desc">Save a .json backup file to iPhone Files / iCloud Drive, or copy/paste a backup code.</p>
+    <h3 class="modal-title">Profile, Backup &amp; Transfer</h3>
+    <p class="modal-desc">Update your display name or save a .json backup file to iPhone Files / iCloud Drive.</p>
+
+    <div style="margin-bottom:12px;">
+      <button type="button" class="btn btn-neutral" id="btn-edit-user-name" style="width:100%;">Edit Your Name (<span id="settings-name-lbl">Not Set</span>)</button>
+    </div>
 
     <div class="bk-row" style="margin-top:0; margin-bottom:10px;">
       <button type="button" class="btn btn-primary" id="btn-bk-export-file">Export .json File</button>
@@ -757,7 +847,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <button type="button" class="btn btn-del" id="btn-show-reset" style="width:100%;">Hard Reset All Data...</button>
       <div class="danger-box" id="reset-box" style="display:none;">
         <p class="danger-warn">
-          <strong>Permanent Erase:</strong> This will delete all splits, workout logs, and archived blocks from this device. This cannot be undone.<br><br>
+          <strong>Permanent Erase:</strong> This will delete your name, splits, workout logs, and archived blocks from this device. This cannot be undone.<br><br>
           To unlock the reset button, type <strong>RESET</strong> in the box below:
         </p>
         <input type="text" id="reset-confirm-in" placeholder="Type RESET here" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
@@ -770,7 +860,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.2";
+var APP_VERSION = "v2.3";
+var DEFAULT_BRAND = "Edge Fitness & Strength";
 
 (function() {
   var style = document.createElement("style");
@@ -797,35 +888,17 @@ var APP_VERSION = "v2.2";
   } catch (e) {}
 })();
 
-document.getElementById("offline-lbl").textContent = "Caleb Williams • Edge Fitness VIP • " + APP_VERSION;
-
+var isOfflineReady = false;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").then(function() {
-    document.getElementById("offline-lbl").textContent = "Caleb Williams • Offline Ready • " + APP_VERSION;
+    isOfflineReady = true;
+    applyIdentityUI();
   }).catch(function() {});
 }
 
-// Live Date & Time-Based Greeting
-function updateGreeting() {
-  var now = new Date();
-  var hr = now.getHours();
-  var salutation = hr < 12 ? "Good Morning, Caleb!" : (hr < 18 ? "Good Afternoon, Caleb!" : "Good Evening, Caleb!");
-  var opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
-  var dateStr = now.toLocaleDateString("en-NZ", opts);
-  var dEl = document.getElementById("home-date");
-  var gEl = document.getElementById("home-greeting");
-  if (dEl) dEl.textContent = dateStr;
-  if (gEl) gEl.textContent = salutation;
-}
-updateGreeting();
-
-document.addEventListener("visibilitychange", function() {
-  if (!document.hidden) updateGreeting();
-});
-
-var STORE_KEY = "caleb_personal_workouts_v1";
+var STORE_KEY = "edge_vip_workouts_v1";
 var profile = {
-  name: "Caleb Williams",
+  name: "",
   tabs: [
     { name: "Upper Body", weekDates: {}, exercises: [] },
     { name: "Lower Body", weekDates: {}, exercises: [] }
@@ -841,6 +914,68 @@ var renameExIdx = -1;
 var focusedSetMap = {};
 var lastReportData = null;
 
+function getDisplayName() {
+  var n = String(profile.name || "").trim();
+  return n ? n : DEFAULT_BRAND;
+}
+
+function getGreetingName() {
+  var n = String(profile.name || "").trim();
+  if (!n) return DEFAULT_BRAND;
+  return n.split(/\s+/)[0];
+}
+
+function getMonogram() {
+  var n = String(profile.name || "").trim();
+  if (!n) return "EF";
+  var parts = n.split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return n.slice(0, 2).toUpperCase();
+}
+
+function applyIdentityUI() {
+  var dispName = getDisplayName();
+  document.title = dispName + " - Workout Tracker";
+
+  var markEl = document.getElementById("brand-mark");
+  var mainEl = document.getElementById("brand-main");
+  var footEl = document.getElementById("offline-lbl");
+  var setLbl = document.getElementById("settings-name-lbl");
+
+  if (markEl) markEl.textContent = getMonogram();
+  if (mainEl) mainEl.textContent = dispName;
+  if (footEl) {
+    footEl.textContent = dispName + " • " + (isOfflineReady ? "Offline Ready" : "Edge Fitness VIP") + " • " + APP_VERSION;
+  }
+  if (setLbl) {
+    setLbl.textContent = String(profile.name || "").trim() || DEFAULT_BRAND;
+  }
+  updateGreeting();
+}
+
+// Live Date & Time-Based Greeting
+function updateGreeting() {
+  var now = new Date();
+  var hr = now.getHours();
+  var gName = getGreetingName();
+  var salutation = hr < 12
+    ? ("Good Morning, " + gName + "!")
+    : (hr < 18 ? ("Good Afternoon, " + gName + "!") : ("Good Evening, " + gName + "!"));
+  var opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+  var dateStr = now.toLocaleDateString("en-NZ", opts);
+  var dEl = document.getElementById("home-date");
+  var gEl = document.getElementById("home-greeting");
+  if (dEl) dEl.textContent = dateStr;
+  if (gEl) gEl.textContent = salutation;
+}
+
+document.addEventListener("visibilitychange", function() {
+  if (!document.hidden) {
+    updateGreeting();
+    tickRestTimer();
+  }
+});
+
 function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); } catch (e) {}
 }
@@ -849,22 +984,16 @@ function normalizeToProfile(parsed) {
   if (!parsed) return null;
   if (parsed && Array.isArray(parsed.tabs) && parsed.tabs.length > 0) {
     return {
-      name: parsed.name || "Caleb Williams",
+      name: typeof parsed.name === "string" ? parsed.name.trim() : "",
       tabs: parsed.tabs,
       archives: Array.isArray(parsed.archives) ? parsed.archives : []
     };
   }
   if (Array.isArray(parsed) && parsed.length > 0) {
     var pick = parsed[0];
-    for (var i = 0; i < parsed.length; i++) {
-      if (parsed[i] && parsed[i].name && parsed[i].name.toLowerCase().indexOf("caleb") !== -1) {
-        pick = parsed[i];
-        break;
-      }
-    }
     if (pick && Array.isArray(pick.tabs) && pick.tabs.length > 0) {
       return {
-        name: pick.name || "Caleb Williams",
+        name: typeof pick.name === "string" ? pick.name.trim() : "",
         tabs: pick.tabs,
         archives: Array.isArray(pick.archives) ? pick.archives : []
       };
@@ -890,29 +1019,16 @@ function profileHasContent(p) {
     if (raw) loaded = normalizeToProfile(JSON.parse(raw));
   } catch (e) {}
 
-  if (loaded && profileHasContent(loaded)) {
+  if (loaded) {
     profile = loaded;
     return;
   }
 
+  // Check if user has an earlier personal key saved on this device
   try {
-    var candidates = [
-      "caleb_workouts_v1",
-      "cw_workouts_v1",
-      "personal_workouts_v1",
-      "edge_pt_clients_v1",
-      "workout_tracker_v1"
-    ];
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && k !== STORE_KEY && candidates.indexOf(k) === -1) {
-        candidates.push(k);
-      }
-    }
-    for (var c = 0; c < candidates.length; c++) {
-      var key = candidates[c];
-      if (key === STORE_KEY) continue;
-      var val = localStorage.getItem(key);
+    var legacyKeys = ["caleb_personal_workouts_v1", "caleb_workouts_v1", "cw_workouts_v1", "personal_workouts_v1", "workout_tracker_v1"];
+    for (var c = 0; c < legacyKeys.length; c++) {
+      var val = localStorage.getItem(legacyKeys[c]);
       if (!val || (val.charAt(0) !== "{" && val.charAt(0) !== "[")) continue;
       try {
         var norm = normalizeToProfile(JSON.parse(val));
@@ -930,9 +1046,9 @@ function profileHasContent(p) {
       } catch (err) {}
     }
   } catch (e) {}
-
-  if (loaded && loaded.tabs && loaded.tabs.length > 0) profile = loaded;
 })();
+
+applyIdentityUI();
 
 function shortToday() {
   var d = new Date();
@@ -957,7 +1073,7 @@ function openSplitFromHome(idx) {
 }
 
 function renderHome() {
-  updateGreeting();
+  applyIdentityUI();
   var wkNum = highestLoggedWeek();
   document.getElementById("home-progress-pill").textContent = "Week " + wkNum + " / 8";
 
@@ -1112,7 +1228,41 @@ function focusSet(exIdx, setIdx) {
   focusedSetMap[exIdx] = setIdx;
 }
 
-function renderSingleExCard(ex, j, totalLen, ssLabel) {
+// Enforce maximum of 4 exercises per linked chain (Superset = 2, Tri-Set = 3, Giant Set = 4)
+function sanitizeChains(list) {
+  if (!Array.isArray(list)) return;
+  var run = 0;
+  for (var i = 0; i < list.length; i++) {
+    if (i === list.length - 1) {
+      list[i].ssWithNext = false;
+      break;
+    }
+    if (list[i].ssWithNext) {
+      run++;
+      if (run >= 4) {
+        list[i].ssWithNext = false;
+        run = 0;
+      }
+    } else {
+      run = 0;
+    }
+  }
+}
+
+function getChainBounds(list, idx) {
+  var start = idx;
+  while (start > 0 && list[start - 1] && list[start - 1].ssWithNext) {
+    start--;
+  }
+  var end = idx;
+  while (end < list.length - 1 && list[end] && list[end].ssWithNext) {
+    end++;
+  }
+  return { start: start, end: end, len: end - start + 1 };
+}
+
+function renderSingleExCard(ex, j, list, ssLabel) {
+  var totalLen = list.length;
   var sets = getWeekSets(ex, activeWeek);
   var mode = ex.mode || "weighted";
   var pbLabel = getExercisePB(ex);
@@ -1156,8 +1306,27 @@ function renderSingleExCard(ex, j, totalLen, ssLabel) {
   var modeLabel = mode === "levels" ? "StairMaster · Levels" : (mode === "assisted" ? "Assisted" : (mode === "bodyweight" ? "Bodyweight" : "Weighted"));
   var modeCls = mode === "levels" ? "mode-pill levels" : (mode === "assisted" ? "mode-pill asst" : (mode === "bodyweight" ? "mode-pill bw" : "mode-pill"));
 
+  var ssPill = ssLabel ? "<span class='ss-pill'>" + ssLabel + "</span>" : "";
+  var isLinked = Boolean(ex.ssWithNext || (j > 0 && list[j - 1] && list[j - 1].ssWithNext));
+  var linkBtnsHtml = "";
+
+  if (!ex.ssWithNext && j < totalLen - 1) {
+    var curBounds = getChainBounds(list, j);
+    var nextBounds = getChainBounds(list, j + 1);
+    var combinedLen = curBounds.len + nextBounds.len;
+    if (combinedLen <= 4) {
+      var addLabel = combinedLen === 2 ? "+ Superset" : (combinedLen === 3 ? "+ Tri-Set" : "+ Giant Set");
+      linkBtnsHtml += "<button type='button' class='ss-link-btn' onclick='linkWithNext(" + j + ")' title='Link with next exercise (max 4)'>" + addLabel + "</button>";
+    }
+  }
+
+  if (isLinked) {
+    linkBtnsHtml += "<button type='button' class='ss-link-btn active-link' onclick='unlinkExercise(" + j + ")' title='Disconnect this exercise from group'>Unlink</button>";
+  }
+
   var metaHtml = "<div class='ex-meta-row'>" +
                  "<button type='button' class='" + modeCls + "' onclick='cycleExMode(" + j + ")' title='Tap to switch Weighted / Bodyweight / Assisted / Levels'>" + modeLabel + "</button>" +
+                 linkBtnsHtml +
                  "</div>";
 
   var badgeHtml = "";
@@ -1166,16 +1335,6 @@ function renderSingleExCard(ex, j, totalLen, ssLabel) {
                 (prevTxt ? "<span class='ex-prev'>" + prevTxt + "</span>" : "") +
                 (pbLabel ? "<span class='ex-pb'>" + pbLabel + "</span>" : "") +
                 "</div>";
-  }
-
-  var ssPill = ssLabel ? "<span class='ss-pill'>" + ssLabel + "</span>" : "";
-  var linkBtn = "";
-  if (j < totalLen - 1) {
-    if (ex.ssWithNext) {
-      linkBtn = "<button type='button' class='ss-link-btn active-link' onclick='toggleSuperset(" + j + ")' title='Break link to next exercise'>&times; Link</button>";
-    } else {
-      linkBtn = "<button type='button' class='ss-link-btn' onclick='toggleSuperset(" + j + ")' title='Link with next exercise'>+ Superset</button>";
-    }
   }
 
   var nudgeHtml = mode === "levels"
@@ -1190,7 +1349,6 @@ function renderSingleExCard(ex, j, totalLen, ssLabel) {
          "<button type='button' class='ex-name-btn' onclick='openRenameExModal(" + j + ")' title='Tap to rename exercise'>" +
          "<span>" + esc(ex.name) + "</span><span class='pencil'>&#9998;</span></button></div>" +
          "<div class='ex-ctrls'>" +
-         linkBtn +
          (j > 0 ? "<button type='button' class='mv-btn' onclick='moveEx(" + j + ",-1)' title='Move up'>&uarr;</button>" : "") +
          (j < totalLen - 1 ? "<button type='button' class='mv-btn' onclick='moveEx(" + j + ",1)' title='Move down'>&darr;</button>" : "") +
          "<button type='button' class='ex-del' onclick='delExercise(" + j + ")'>&times;</button>" +
@@ -1214,6 +1372,7 @@ function renderCard() {
   document.getElementById("day-tabs").innerHTML = tHtml;
 
   var tab = profile.tabs[activeTabIdx];
+  if (tab) sanitizeChains(tab.exercises);
 
   var wHtml = "";
   for (var w = 1; w <= 8; w++) {
@@ -1245,15 +1404,15 @@ function renderCard() {
   } else {
     var list = tab.exercises;
     var j = 0;
-    var letters = ["A", "B", "C", "D", "E", "F"];
+    var letters = ["A", "B", "C", "D"];
     while (j < list.length) {
       if (list[j].ssWithNext && j + 1 < list.length) {
         var endIdx = j;
-        while (endIdx < list.length - 1 && list[endIdx].ssWithNext) {
+        while (endIdx < list.length - 1 && list[endIdx].ssWithNext && (endIdx - j + 1) < 4) {
           endIdx++;
         }
         var chainLen = endIdx - j + 1;
-        var groupTitle = chainLen === 2 ? "Superset Pair" : (chainLen === 3 ? "Tri-Set (3 Exercises)" : "Giant Set (" + chainLen + " Exercises)");
+        var groupTitle = chainLen === 2 ? "Superset Pair" : (chainLen === 3 ? "Tri-Set (3 Exercises)" : "Giant Set (4 Exercises)");
         var pillPrefix = chainLen === 2 ? "SS" : (chainLen === 3 ? "TS" : "GS");
 
         eHtml += "<div class='ss-group'>" +
@@ -1262,7 +1421,7 @@ function renderCard() {
 
         for (var k = j; k <= endIdx; k++) {
           var stepTag = pillPrefix + (letters[k - j] || (k - j + 1));
-          eHtml += renderSingleExCard(list[k], k, list.length, stepTag);
+          eHtml += renderSingleExCard(list[k], k, list, stepTag);
           if (k < endIdx) {
             eHtml += "<div class='ss-connector'>&darr; No Rest &bull; Straight Into &darr;</div>";
           }
@@ -1270,7 +1429,7 @@ function renderCard() {
         eHtml += "</div>";
         j = endIdx + 1;
       } else {
-        eHtml += renderSingleExCard(list[j], j, list.length, "");
+        eHtml += renderSingleExCard(list[j], j, list, "");
         j += 1;
       }
     }
@@ -1291,6 +1450,126 @@ function renderCard() {
   } else {
     archWrap.style.display = "none";
   }
+}
+
+// Screen-Lock-Safe Rest Timer with Audio Chime
+var tmrEndTime = 0;
+var tmrRemainingMs = 0;
+var tmrState = "idle"; // idle | running | paused | done
+var tmrInterval = null;
+
+function playRestChime() {
+  try {
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    var ctx = new AudioCtx();
+    var freqs = [880, 1174.66];
+    for (var i = 0; i < freqs.length; i++) {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freqs[i];
+      var t0 = ctx.currentTime + i * 0.18;
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.3);
+    }
+  } catch (e) {}
+}
+
+function formatTimerClock(ms) {
+  var totalSec = Math.max(0, Math.ceil(ms / 1000));
+  var m = Math.floor(totalSec / 60);
+  var s = totalSec % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function renderTimerUI() {
+  var dock = document.getElementById("timer-dock");
+  var clock = document.getElementById("tmr-clock");
+  var presets = document.getElementById("tmr-presets");
+  var ctrls = document.getElementById("tmr-ctrls");
+  var toggleBtn = document.getElementById("tmr-toggle-btn");
+
+  dock.className = "timer-dock" + (tmrState === "running" ? " running" : (tmrState === "done" ? " done" : ""));
+  if (tmrState === "idle") {
+    clock.textContent = "0:00";
+    presets.style.display = "flex";
+    ctrls.style.display = "none";
+  } else {
+    clock.textContent = tmrState === "done" ? "GO!" : formatTimerClock(tmrRemainingMs);
+    presets.style.display = "none";
+    ctrls.style.display = "flex";
+    toggleBtn.textContent = tmrState === "running" ? "Pause" : (tmrState === "paused" ? "Resume" : "Again");
+  }
+}
+
+function tickRestTimer() {
+  if (tmrState !== "running") return;
+  tmrRemainingMs = tmrEndTime - Date.now();
+  if (tmrRemainingMs <= 0) {
+    tmrRemainingMs = 0;
+    tmrState = "done";
+    clearInterval(tmrInterval);
+    tmrInterval = null;
+    playRestChime();
+  }
+  renderTimerUI();
+}
+
+function startRestTimer(seconds) {
+  tmrRemainingMs = seconds * 1000;
+  tmrEndTime = Date.now() + tmrRemainingMs;
+  tmrState = "running";
+  if (!tmrInterval) {
+    tmrInterval = setInterval(tickRestTimer, 250);
+  }
+  renderTimerUI();
+}
+
+function adjustRestTimer(deltaSec) {
+  if (tmrState === "running") {
+    tmrEndTime = Math.max(Date.now() + 1000, tmrEndTime + deltaSec * 1000);
+    tmrRemainingMs = tmrEndTime - Date.now();
+  } else if (tmrState === "paused" || tmrState === "done") {
+    tmrRemainingMs = Math.max(5000, tmrRemainingMs + deltaSec * 1000);
+    tmrEndTime = Date.now() + tmrRemainingMs;
+    tmrState = "running";
+    if (!tmrInterval) tmrInterval = setInterval(tickRestTimer, 250);
+  }
+  renderTimerUI();
+}
+
+function toggleRestTimer() {
+  if (tmrState === "running") {
+    tmrRemainingMs = Math.max(0, tmrEndTime - Date.now());
+    tmrState = "paused";
+    clearInterval(tmrInterval);
+    tmrInterval = null;
+  } else if (tmrState === "paused") {
+    tmrEndTime = Date.now() + tmrRemainingMs;
+    tmrState = "running";
+    if (!tmrInterval) tmrInterval = setInterval(tickRestTimer, 250);
+  } else if (tmrState === "done") {
+    startRestTimer(90);
+    return;
+  }
+  renderTimerUI();
+}
+
+function stopRestTimer() {
+  tmrState = "idle";
+  tmrRemainingMs = 0;
+  tmrEndTime = 0;
+  if (tmrInterval) {
+    clearInterval(tmrInterval);
+    tmrInterval = null;
+  }
+  renderTimerUI();
 }
 
 // 8-Week Final Progress Tracker & Review Builder
@@ -1488,7 +1767,7 @@ function openReview(tabsSource, labelTitle) {
 
   var weeksDone = Object.keys(activeWeeksMap).length;
   lastReportData = {
-    clientName: profile.name || "Caleb Williams",
+    clientName: getDisplayName(),
     labelTitle: labelTitle,
     weeksDone: weeksDone,
     totalSets: totalSets,
@@ -1555,13 +1834,12 @@ function buildReportPngBlob(data) {
     var PAD = 44;
     var innerW = W - PAD * 2;
 
-    // Pre-calculate dynamic canvas height
     var headerH = 265;
     var bodyH = 36;
     if (data.bestWin) bodyH += 108;
 
     for (var s = 0; s < data.splits.length; s++) {
-      bodyH += 46; // Split header
+      bodyH += 46;
       bodyH += data.splits[s].items.length * 102;
       bodyH += 14;
     }
@@ -1578,11 +1856,9 @@ function buildReportPngBlob(data) {
 
     var fontStack = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif";
 
-    // Page background
     ctx.fillStyle = "#f1f5f9";
     ctx.fillRect(0, 0, W, H);
 
-    // Top Dark Hero Banner
     var heroGrad = ctx.createLinearGradient(0, 0, W, headerH);
     heroGrad.addColorStop(0, "#111827");
     heroGrad.addColorStop(0.65, "#1f2937");
@@ -1590,7 +1866,6 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = heroGrad;
     ctx.fillRect(0, 0, W, headerH);
 
-    // Subtle EF Watermark in Hero
     ctx.save();
     ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
     ctx.font = "900 185px " + fontStack;
@@ -1598,13 +1873,11 @@ function buildReportPngBlob(data) {
     ctx.fillText("EF", W - 32, 185);
     ctx.restore();
 
-    // Brand Eyebrow
     ctx.textAlign = "left";
     ctx.font = "800 17px " + fontStack;
     ctx.fillStyle = "#fbbf24";
     ctx.fillText("EDGE FITNESS VIP  •  8-WEEK PROGRESS REPORT", PAD, 54);
 
-    // Client Name & Block Title
     ctx.font = "900 38px " + fontStack;
     ctx.fillStyle = "#ffffff";
     ctx.fillText(fitCanvasText(ctx, data.clientName, innerW), PAD, 102);
@@ -1613,7 +1886,6 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = "#94a3b8";
     ctx.fillText(fitCanvasText(ctx, data.labelTitle, innerW), PAD, 134);
 
-    // 3 KPI Tiles
     var kpiGap = 16;
     var kpiW = (innerW - kpiGap * 2) / 3;
     var kpiY = 158;
@@ -1645,7 +1917,6 @@ function buildReportPngBlob(data) {
 
     var curY = headerH + 28;
 
-    // Biggest Strength Jump Spotlight
     if (data.bestWin) {
       drawRoundRect(ctx, PAD, curY, innerW, 88, 18);
       ctx.fillStyle = "#fef3c7";
@@ -1664,7 +1935,6 @@ function buildReportPngBlob(data) {
       var winLine = data.bestWin.name + "  (" + data.bestWin.summary + ")";
       ctx.fillText(fitCanvasText(ctx, winLine, innerW - 165), PAD + 22, curY + 64);
 
-      // Gold Percentage Pill
       var badgeW = 104;
       var badgeH = 44;
       var badgeX = PAD + innerW - badgeW - 20;
@@ -1681,7 +1951,6 @@ function buildReportPngBlob(data) {
       curY += 108;
     }
 
-    // Exercise Rows per Split
     for (var sp = 0; sp < data.splits.length; sp++) {
       var split = data.splits[sp];
 
@@ -1701,7 +1970,6 @@ function buildReportPngBlob(data) {
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Delta Pill (measure first to protect title width)
         ctx.font = "800 15px " + fontStack;
         var dTxtW = ctx.measureText(item.deltaTxt).width;
         var pillW = dTxtW + 24;
@@ -1717,19 +1985,16 @@ function buildReportPngBlob(data) {
         ctx.fillStyle = item.isImproved ? "#15803d" : "#64748b";
         ctx.fillText(item.deltaTxt, pillX + pillW / 2, pillY + 19);
 
-        // Exercise Title
         ctx.textAlign = "left";
         ctx.font = "800 20px " + fontStack;
         ctx.fillStyle = "#0f172a";
         ctx.fillText(fitCanvasText(ctx, item.name, innerW - pillW - 46), PAD + 18, curY + 34);
 
-        // Start -> Peak Line
         ctx.font = "600 16px " + fontStack;
         ctx.fillStyle = "#475569";
         var subStats = "Start: " + item.startStr + "   →   Peak: " + item.peakStr;
         ctx.fillText(fitCanvasText(ctx, subStats, innerW - 36), PAD + 18, curY + 60);
 
-        // Progress Bar Track
         var barX = PAD + 18;
         var barY = curY + 71;
         var barW = innerW - 36;
@@ -1762,7 +2027,6 @@ function buildReportPngBlob(data) {
       curY += 90;
     }
 
-    // Footer Branding
     ctx.textAlign = "center";
     ctx.font = "700 15px " + fontStack;
     ctx.fillStyle = "#64748b";
@@ -1816,7 +2080,6 @@ function shareReviewReport() {
       }).catch(function() {});
     }
 
-    // Fallback: download PNG directly + copy clean text summary
     if (blob) {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -1865,10 +2128,25 @@ function selectWeek(w) {
   renderCard();
 }
 
-function toggleSuperset(exIdx) {
+function linkWithNext(exIdx) {
+  var list = profile.tabs[activeTabIdx].exercises;
+  if (!list[exIdx] || exIdx >= list.length - 1) return;
+  var curBounds = getChainBounds(list, exIdx);
+  var nextBounds = getChainBounds(list, exIdx + 1);
+  if (curBounds.len + nextBounds.len > 4) return;
+  list[exIdx].ssWithNext = true;
+  sanitizeChains(list);
+  save(); renderCard();
+}
+
+function unlinkExercise(exIdx) {
   var list = profile.tabs[activeTabIdx].exercises;
   if (!list[exIdx]) return;
-  list[exIdx].ssWithNext = !list[exIdx].ssWithNext;
+  if (exIdx > 0 && list[exIdx - 1]) {
+    list[exIdx - 1].ssWithNext = false;
+  }
+  list[exIdx].ssWithNext = false;
+  sanitizeChains(list);
   save(); renderCard();
 }
 
@@ -1939,6 +2217,7 @@ function moveEx(exIdx, dir) {
   var tmp = list[exIdx];
   list[exIdx] = list[to];
   list[to] = tmp;
+  sanitizeChains(list);
   focusedSetMap = {};
   save(); renderCard();
 }
@@ -1948,6 +2227,7 @@ function delExercise(exIdx) {
   var list = profile.tabs[activeTabIdx].exercises;
   if (exIdx > 0 && list[exIdx - 1]) list[exIdx - 1].ssWithNext = false;
   list.splice(exIdx, 1);
+  sanitizeChains(list);
   focusedSetMap = {};
   save(); renderCard();
 }
@@ -1956,20 +2236,46 @@ function esc(s) {
   return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-// Modal Logic (Splits & Rename Exercise)
+// Modal Logic (Name Onboarding, Splits & Rename Exercise)
 function openModal(mode) {
   modalMode = mode;
   var bg = document.getElementById("modal-bg");
   var title = document.getElementById("modal-title");
+  var desc = document.getElementById("modal-desc");
+  var nameWrap = document.getElementById("modal-name-wrap");
   var tabWrap = document.getElementById("modal-tab-wrap");
   var exWrap = document.getElementById("modal-ex-wrap");
+  var actions = document.getElementById("modal-actions");
+  var cancelBtn = document.getElementById("m-cancel");
+  var confirmBtn = document.getElementById("m-confirm");
+  var nIn = document.getElementById("m-name-in");
   var tIn = document.getElementById("m-tab-in");
   var eIn = document.getElementById("m-ex-in");
 
+  desc.style.display = "none";
+  nameWrap.style.display = "none";
   tabWrap.style.display = "none";
   exWrap.style.display = "none";
+  cancelBtn.style.display = "block";
+  actions.style.gridTemplateColumns = "1fr 1.4fr";
+  confirmBtn.textContent = "Save";
 
-  if (mode === "add-tab") {
+  if (mode === "welcome-name") {
+    title.textContent = "Welcome to Edge Fitness VIP";
+    desc.textContent = "Enter your name below to personalize your workout tracker and 8-week progress reports.";
+    desc.style.display = "block";
+    nameWrap.style.display = "block";
+    nIn.value = "";
+    cancelBtn.style.display = "none";
+    actions.style.gridTemplateColumns = "1fr";
+    confirmBtn.textContent = "Get Started";
+  } else if (mode === "edit-name") {
+    title.textContent = "Edit Your Name";
+    desc.textContent = "Leave blank to display Edge Fitness & Strength.";
+    desc.style.display = "block";
+    nameWrap.style.display = "block";
+    nIn.value = String(profile.name || "").trim();
+  } else if (mode === "add-tab") {
     title.textContent = "Add Muscle Group / Split";
     tabWrap.style.display = "block";
     tIn.value = "";
@@ -1986,7 +2292,8 @@ function openModal(mode) {
 
   bg.className = "modal-backdrop open";
   setTimeout(function() {
-    if (mode === "rename-ex") eIn.focus();
+    if (mode === "welcome-name" || mode === "edit-name") nIn.focus();
+    else if (mode === "rename-ex") eIn.focus();
     else tIn.focus();
   }, 60);
 }
@@ -2009,14 +2316,28 @@ for (var k = 0; k < chips.length; k++) {
 
 document.getElementById("m-cancel").onclick = closeModal;
 document.getElementById("modal-bg").onclick = function(e) {
-  if (e.target === this) closeModal();
+  if (e.target === this && modalMode !== "welcome-name") closeModal();
 };
 
 function submitModal() {
+  var nName = document.getElementById("m-name-in").value.trim();
   var tName = document.getElementById("m-tab-in").value.trim();
   var eName = document.getElementById("m-ex-in").value.trim();
 
-  if (modalMode === "add-tab") {
+  if (modalMode === "welcome-name") {
+    if (!nName) return;
+    profile.name = nName;
+    save();
+    applyIdentityUI();
+    closeModal();
+    if (currentView === "home") renderHome();
+  } else if (modalMode === "edit-name") {
+    profile.name = nName;
+    save();
+    applyIdentityUI();
+    closeModal();
+    if (currentView === "home") renderHome();
+  } else if (modalMode === "add-tab") {
     if (!tName) return;
     profile.tabs.push({ name: tName, weekDates: {}, exercises: [] });
     activeTabIdx = profile.tabs.length - 1;
@@ -2036,7 +2357,7 @@ function submitModal() {
 
 document.getElementById("m-confirm").onclick = submitModal;
 
-["m-tab-in", "m-ex-in"].forEach(function(id) {
+["m-name-in", "m-tab-in", "m-ex-in"].forEach(function(id) {
   document.getElementById(id).addEventListener("keydown", function(e) {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -2063,8 +2384,13 @@ function resetDangerUI() {
 document.getElementById("btn-open-settings").onclick = function() {
   document.getElementById("bk-msg").textContent = "";
   document.getElementById("storage-scan-list").style.display = "none";
+  document.getElementById("settings-name-lbl").textContent = String(profile.name || "").trim() || DEFAULT_BRAND;
   resetDangerUI();
   document.getElementById("bk-modal-bg").className = "modal-backdrop open";
+};
+document.getElementById("btn-edit-user-name").onclick = function() {
+  document.getElementById("bk-modal-bg").className = "modal-backdrop";
+  openModal("edit-name");
 };
 document.getElementById("bk-close").onclick = function() {
   document.getElementById("bk-modal-bg").className = "modal-backdrop";
@@ -2086,6 +2412,7 @@ function restoreFromStorageKey(k) {
       activeTabIdx = 0;
       activeWeek = highestLoggedWeek();
       save();
+      applyIdentityUI();
       if (currentView === "home") renderHome();
       else renderCard();
       msg.style.color = "var(--ok)";
@@ -2164,6 +2491,7 @@ document.getElementById("bk-file-in").onchange = function(e) {
         activeTabIdx = 0;
         activeWeek = highestLoggedWeek();
         save();
+        applyIdentityUI();
         if (currentView === "home") renderHome();
         else renderCard();
         msg.style.color = "var(--ok)";
@@ -2199,6 +2527,7 @@ document.getElementById("btn-bk-rest").onclick = function() {
       activeTabIdx = 0;
       activeWeek = highestLoggedWeek();
       save();
+      applyIdentityUI();
       if (currentView === "home") renderHome();
       else renderCard();
       msg.style.color = "var(--ok)";
@@ -2256,7 +2585,7 @@ document.getElementById("reset-confirm-in").oninput = function() {
 document.getElementById("btn-exec-reset").onclick = function() {
   if (document.getElementById("reset-confirm-in").value.trim().toUpperCase() !== "RESET") return;
   profile = {
-    name: "Caleb Williams",
+    name: "",
     tabs: [
       { name: "Upper Body", weekDates: {}, exercises: [] },
       { name: "Lower Body", weekDates: {}, exercises: [] }
@@ -2267,10 +2596,12 @@ document.getElementById("btn-exec-reset").onclick = function() {
   activeWeek = 1;
   focusedSetMap = {};
   save();
+  applyIdentityUI();
   document.getElementById("bk-box").value = "";
   document.getElementById("bk-modal-bg").className = "modal-backdrop";
   resetDangerUI();
   showView("home");
+  openModal("welcome-name");
 };
 
 // Navigation & Actions
@@ -2358,6 +2689,10 @@ document.getElementById("btn-new-block").onclick = function() {
 
 activeWeek = highestLoggedWeek();
 showView("home");
+
+if (!String(profile.name || "").trim()) {
+  openModal("welcome-name");
+}
 </script>
 </body>
 </html>
