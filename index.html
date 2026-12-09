@@ -854,6 +854,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .bk-msg { font-size: 0.74rem; font-weight: 700; text-align: center; margin-top: 8px; min-height: 16px; color: var(--ok); }
 .footer { position: relative; z-index: 2; font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 6px; }
+.footer-credit { font-size: 0.6rem; opacity: 0.52; letter-spacing: 0.03em; margin-top: 3px; }
 
 /* Storage Recovery List inside Settings */
 .rec-list {
@@ -1053,7 +1054,10 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v2.6</div>
+  <div class="footer">
+    <div id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v2.7</div>
+    <div class="footer-credit">Designed &amp; Developed by Williams Media</div>
+  </div>
 </div>
 
 <!-- FLOATING SCREEN-LOCK-SAFE REST TIMER -->
@@ -1181,7 +1185,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.6";
+var APP_VERSION = "v2.7";
 var DEFAULT_BRAND = "Edge Fitness & Strength";
 
 (function() {
