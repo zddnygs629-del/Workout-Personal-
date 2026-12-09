@@ -524,7 +524,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   font-weight: 800;
 }
 
-/* Muscle Group / Day Tabs */
+/* Muscle Group / Split Tabs */
 .tabs-scroll {
   display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
   scrollbar-width: none;
@@ -983,7 +983,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <div id="home-empty-splits" class="empty-splits-card" style="display:none;">
         <h3 class="empty-splits-title">No Workout Splits Yet</h3>
         <p class="empty-splits-sub">Choose the training days or muscle groups you want to track across your 8-week block.</p>
-        <button type="button" class="btn btn-primary" style="width:auto;" onclick="openModal('add-tab')">+ Add Your First Split</button>
+        <button type="button" class="btn btn-primary" style="width:auto;" onclick="openModal('add-tab')">+ Create First Split</button>
       </div>
 
       <div class="split-choice-grid" id="home-split-cards"></div>
@@ -994,7 +994,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
           <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">8-Week Block</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-soft btn-sm" id="btn-home-review">Block Review</button>
-            <button type="button" class="btn btn-neutral btn-sm" onclick="openModal('add-tab')">+ Add Split</button>
+            <button type="button" class="btn btn-neutral btn-sm" onclick="openModal('add-tab')">+ Split</button>
           </div>
         </div>
         <div id="home-archive-wrap" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
@@ -1008,7 +1008,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   <!-- VIEW 1: 8-WEEK WORKOUT LOG -->
   <div id="view-card" style="display:none;">
     <div class="card">
-      <!-- Muscle Group / Day Tabs -->
+      <!-- Muscle Group / Split Tabs -->
       <div class="tabs-scroll" id="day-tabs"></div>
 
       <!-- 8-Week Selector -->
@@ -1022,7 +1022,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
         </button>
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn btn-soft btn-sm" id="btn-copy-prev" style="display:none;">Copy Prev Week</button>
-          <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Tab</button>
+          <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Split</button>
         </div>
       </div>
 
@@ -1055,7 +1055,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   </div>
 
   <div class="footer">
-    <div id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v2.7</div>
+    <div id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v2.8</div>
     <div class="footer-credit">Designed &amp; Developed by Williams Media</div>
   </div>
 </div>
@@ -1110,7 +1110,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
         <button type="button" class="p-chip">Legs</button>
         <button type="button" class="p-chip">Full Body</button>
       </div>
-      <input type="text" id="m-tab-in" placeholder="Muscle Group / Day (e.g. Upper Body)">
+      <input type="text" id="m-tab-in" placeholder="Split Name (e.g. Upper Body)">
     </div>
     <div id="modal-ex-wrap" style="display:none;">
       <input type="text" id="m-ex-in" placeholder="Exercise Name">
@@ -1185,7 +1185,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.7";
+var APP_VERSION = "v2.8";
 var DEFAULT_BRAND = "Edge Fitness & Strength";
 
 (function() {
@@ -1737,7 +1737,7 @@ function renderCard() {
   for (var i = 0; i < profile.tabs.length; i++) {
     tHtml += "<button type='button' class='day-tab" + (i === activeTabIdx ? " active" : "") + "' onclick='selectTab(" + i + ")'>" + esc(profile.tabs[i].name) + "</button>";
   }
-  tHtml += "<button type='button' class='day-tab-add' onclick='openModal(\"add-tab\")'>+ Tab</button>";
+  tHtml += "<button type='button' class='day-tab-add' onclick='openModal(\"add-tab\")'>+ Split</button>";
   document.getElementById("day-tabs").innerHTML = tHtml;
 
   var tab = profile.tabs[activeTabIdx];
@@ -2661,11 +2661,11 @@ function openModal(mode) {
     nameWrap.style.display = "block";
     nIn.value = String(profile.name || "").trim();
   } else if (mode === "add-tab") {
-    title.textContent = "Add Muscle Group / Split";
+    title.textContent = "Add Workout Split";
     tabWrap.style.display = "block";
     tIn.value = "";
   } else if (mode === "rename-tab") {
-    title.textContent = "Rename Muscle Group / Split";
+    title.textContent = "Rename Workout Split";
     tabWrap.style.display = "block";
     tIn.value = profile.tabs[activeTabIdx] ? profile.tabs[activeTabIdx].name : "";
   } else if (mode === "rename-ex") {
@@ -3030,7 +3030,7 @@ document.getElementById("btn-open-review").onclick = function() {
 };
 
 document.getElementById("btn-del-tab").onclick = function() {
-  if (!confirm("Remove the '" + profile.tabs[activeTabIdx].name + "' tab?")) return;
+  if (!confirm("Remove the '" + profile.tabs[activeTabIdx].name + "' split?")) return;
   profile.tabs.splice(activeTabIdx, 1);
   activeTabIdx = 0;
   save();
