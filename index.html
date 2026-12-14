@@ -16,6 +16,7 @@
   --accent: #0071e3; --accent-soft: rgba(0,113,227,0.11);
   --ss: #7c3aed; --ss-soft: rgba(124,58,237,0.10); --ss-border: rgba(124,58,237,0.28);
   --ok: #16a34a; --ok-soft: rgba(22,163,74,0.12);
+  --run: #0891b2; --run-soft: rgba(8,145,178,0.12);
   --gold: #b45309; --gold-vip: #d97706; --gold-soft: rgba(245,158,11,0.15);
   --del: #dc2626; --del-soft: rgba(220,38,38,0.10);
   --shadow: 0 8px 24px rgba(15,23,42,0.05);
@@ -28,6 +29,7 @@
     --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.18);
     --ss: #a78bfa; --ss-soft: rgba(167,139,250,0.14); --ss-border: rgba(167,139,250,0.32);
     --ok: #22c55e; --ok-soft: rgba(34,197,94,0.16);
+    --run: #22d3ee; --run-soft: rgba(34,211,238,0.15);
     --gold: #fbbf24; --gold-vip: #fbbf24; --gold-soft: rgba(251,191,36,0.16);
     --del: #f87171; --del-soft: rgba(248,113,113,0.15);
     --shadow: 0 8px 24px rgba(0,0,0,0.35);
@@ -637,10 +639,17 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .ss-link-btn.active-link {
   background: var(--del-soft); border-color: rgba(220,38,38,0.25); color: var(--del);
 }
+.meta-chip-btn {
+  background: var(--alt); border: 1px solid var(--border); color: var(--muted);
+  font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+}
+.meta-chip-btn:active { border-color: var(--accent); color: var(--accent); }
+.meta-chip-btn.has-hist { color: var(--accent); border-color: rgba(0,113,227,0.22); }
 
 /* Exercise Mode & Linking Action Row */
 .ex-meta-row {
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
   margin-bottom: 8px;
 }
 .mode-pill {
@@ -651,6 +660,27 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .mode-pill.bw { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .mode-pill.asst { background: var(--ss-soft); color: var(--ss); border-color: transparent; }
 .mode-pill.levels { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+.mode-pill.run { background: var(--run-soft); color: var(--run); border-color: transparent; }
+
+/* Zero-Space Collapsible Note Strip */
+.ex-note-bar {
+  margin-bottom: 8px;
+}
+.ex-note-input {
+  width: 100%;
+  padding: 7px 10px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  border-radius: 9px !important;
+  background: var(--alt) !important;
+  border: 1px dashed var(--border) !important;
+  color: var(--text) !important;
+}
+.ex-note-input:focus {
+  border-style: solid !important;
+  border-color: var(--accent) !important;
+  outline: none !important;
+}
 
 .ex-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
 .ex-prev {
@@ -686,6 +716,17 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   background: none; border: none; color: var(--muted); font-size: 1rem;
   font-weight: 800; padding: 0; cursor: pointer; text-align: center;
 }
+.pace-pill-row {
+  grid-column: 2 / 4;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--run);
+  background: var(--run-soft);
+  border-radius: 7px;
+  padding: 3px 8px;
+  text-align: center;
+  margin-top: -3px;
+}
 .ex-foot {
   display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px;
 }
@@ -705,9 +746,66 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   font-weight: 800; padding: 2px 5px; cursor: pointer;
 }
 
-.add-ex-row {
-  display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px;
+/* Autocomplete Dropdown */
+.add-ex-wrap {
+  position: relative;
+  margin-top: 12px;
 }
+.add-ex-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px;
+}
+.ac-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 45;
+  display: none;
+  padding: 5px;
+}
+.ac-list.open { display: block; }
+.ac-item {
+  width: 100%;
+  background: none;
+  border: none;
+  border-radius: 11px;
+  padding: 9px 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+}
+.ac-item:active, .ac-item:hover {
+  background: var(--alt);
+}
+.ac-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.ac-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ac-tag.past {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
 .empty { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 28px 10px; line-height: 1.5; }
 
 /* Block Footer & Archives */
@@ -801,25 +899,42 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .share-btn:active { transform: scale(0.96); }
 .share-btn:disabled { opacity: 0.6; cursor: wait; }
 .rev-kpis {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
 }
 .kpi-box {
   background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.14);
   border-radius: 14px; padding: 10px 8px; text-align: center;
 }
-.kpi-num { font-size: 1.25rem; font-weight: 900; line-height: 1.1; }
-.kpi-lbl { font-size: 0.66rem; font-weight: 700; color: rgba(255,255,255,0.78); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-num { font-size: 1.2rem; font-weight: 900; line-height: 1.1; }
+.kpi-lbl { font-size: 0.64rem; font-weight: 700; color: rgba(255,255,255,0.78); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
 
 .top-win {
   background: var(--gold-soft); border: 1px solid rgba(245,158,11,0.3);
-  border-radius: 16px; padding: 13px 15px; margin-bottom: 14px;
+  border-radius: 16px; padding: 13px 15px; margin-bottom: 12px;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .win-lbl { font-size: 0.66rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); }
-.win-main { font-size: 0.96rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+.win-main { font-size: 0.94rem; font-weight: 800; color: var(--text); margin-top: 2px; }
 .win-badge {
   background: var(--gold); color: #fff; font-size: 0.8rem; font-weight: 900;
   padding: 6px 10px; border-radius: 10px; white-space: nowrap;
+}
+
+.run-summary-box {
+  background: var(--run-soft); border: 1px solid rgba(8,145,178,0.28);
+  border-radius: 16px; padding: 13px 15px; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.run-sum-lbl { font-size: 0.66rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--run); }
+.run-sum-main { font-size: 0.92rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+.coach-note-box {
+  background: var(--alt); border: 1px solid var(--border);
+  border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+}
+.coach-note-lbl {
+  font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--muted); margin-bottom: 6px;
 }
 
 .rev-split-hdr {
@@ -851,8 +966,54 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .bar-base { height: 100%; background: var(--muted); opacity: 0.45; }
 .bar-gain { height: 100%; background: var(--ok); }
 
+/* History Drawer Items */
+.hist-pb-banner {
+  background: var(--gold-soft);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+.hist-row {
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 7px;
+}
+.hist-row-top {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.hist-row-val {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
 .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .bk-msg { font-size: 0.74rem; font-weight: 700; text-align: center; margin-top: 8px; min-height: 16px; color: var(--ok); }
+.backup-status-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 .footer { position: relative; z-index: 2; font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 6px; }
 .footer-credit { font-size: 0.6rem; opacity: 0.52; letter-spacing: 0.03em; margin-top: 3px; }
 
@@ -1028,9 +1189,12 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 
       <div id="ex-list"></div>
 
-      <div class="add-ex-row">
-        <input type="text" id="new-ex-name" placeholder="Add exercise (e.g. Barbell Squat, StairMaster)...">
-        <button type="button" class="btn btn-primary" id="btn-add-ex" style="width:auto;">+ Add</button>
+      <div class="add-ex-wrap">
+        <div class="ac-list" id="ac-list"></div>
+        <div class="add-ex-row">
+          <input type="text" id="new-ex-name" placeholder="Add exercise (e.g. Squat, 5K Run, StairMaster)..." autocomplete="off">
+          <button type="button" class="btn btn-primary" id="btn-add-ex" style="width:auto;">+ Add</button>
+        </div>
       </div>
     </div>
 
@@ -1055,7 +1219,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   </div>
 
   <div class="footer">
-    <div id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v2.8</div>
+    <div id="offline-lbl">Edge Fitness &amp; Strength &bull; Edge Fitness VIP &bull; v3.0</div>
     <div class="footer-credit">Designed &amp; Developed by Williams Media</div>
   </div>
 </div>
@@ -1097,7 +1261,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
         <button type="button" class="s-chip" data-split="Pull">Pull</button>
         <button type="button" class="s-chip" data-split="Legs">Legs</button>
         <button type="button" class="s-chip" data-split="Full Body">Full Body</button>
-        <button type="button" class="s-chip" data-split="Core &amp; Cardio">Core &amp; Cardio</button>
+        <button type="button" class="s-chip" data-split="Running &amp; Cardio">Running &amp; Cardio</button>
       </div>
       <input type="text" id="m-custom-split-in" placeholder="Optional custom split (e.g. Glutes &amp; Shoulders)">
     </div>
@@ -1108,7 +1272,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
         <button type="button" class="p-chip">Push</button>
         <button type="button" class="p-chip">Pull</button>
         <button type="button" class="p-chip">Legs</button>
-        <button type="button" class="p-chip">Full Body</button>
+        <button type="button" class="p-chip">Running &amp; Cardio</button>
       </div>
       <input type="text" id="m-tab-in" placeholder="Split Name (e.g. Upper Body)">
     </div>
@@ -1119,6 +1283,15 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <button type="button" class="btn btn-neutral" id="m-cancel">Cancel</button>
       <button type="button" class="btn btn-primary" id="m-confirm">Save</button>
     </div>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET MODAL (EXERCISE HISTORY DRAWER) -->
+<div class="modal-backdrop" id="hist-modal-bg">
+  <div class="modal-sheet">
+    <h3 class="modal-title" id="hist-modal-title">Exercise History</h3>
+    <div id="hist-modal-body"></div>
+    <button type="button" class="btn btn-neutral" id="hist-close" style="width:100%; margin-top:12px;">Close</button>
   </div>
 </div>
 
@@ -1143,8 +1316,13 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       </label>
     </div>
 
+    <div class="backup-status-pill">
+      <span>Last Backup: <strong id="bk-last-lbl" style="color:var(--text);">Never</strong></span>
+      <span id="persist-badge" style="color:var(--ok);">Storage Locked</span>
+    </div>
+
     <div class="bk-row" style="margin-top:0; margin-bottom:10px;">
-      <button type="button" class="btn btn-primary" id="btn-bk-export-file">Export .json File</button>
+      <button type="button" class="btn btn-primary" id="btn-bk-export-file">Save / Share .json</button>
       <button type="button" class="btn btn-soft" id="btn-bk-import-file">Import .json File</button>
       <input type="file" id="bk-file-in" accept=".json,application/json" style="display:none;">
     </div>
@@ -1156,8 +1334,14 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     </div>
     <div class="bk-msg" id="bk-msg"></div>
 
-    <!-- Scan Old Storage Keys for Data Recovery -->
+    <!-- Auto-Rolling Safety Snapshots -->
     <div style="margin-top:12px;">
+      <button type="button" class="btn btn-neutral" id="btn-show-snapshots" style="width:100%;">Auto-Safety Snapshots</button>
+      <div class="rec-list" id="snapshot-list" style="display:none;"></div>
+    </div>
+
+    <!-- Scan Old Storage Keys for Data Recovery -->
+    <div style="margin-top:8px;">
       <button type="button" class="btn btn-soft" id="btn-scan-storage" style="width:100%;">Scan Old Storage Keys for Lost Data</button>
       <div class="rec-list" id="storage-scan-list" style="display:none;"></div>
     </div>
@@ -1185,13 +1369,23 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.8";
+var APP_VERSION = "v3.0";
 var DEFAULT_BRAND = "Edge Fitness & Strength";
+var SNAP_KEY = "edge_vip_snapshots_v1";
 
 (function() {
   var style = document.createElement("style");
   style.textContent = "@media (prefers-color-scheme: dark) { #view-home .card { background: rgba(20, 23, 31, 0.88) !important; } }";
   document.head.appendChild(style);
+})();
+
+// Request iOS / Browser Persistent Storage so data is never evicted
+(function requestPersistentStorage() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(function() {});
+    }
+  } catch (e) {}
 })();
 
 // Frosted Glass Startup Splash Controller (2.3s auto-dismiss, or tap to skip)
@@ -1247,6 +1441,8 @@ var STORE_KEY = "edge_vip_workouts_v1";
 var profile = {
   name: "",
   timerEnabled: true,
+  lastBackup: "",
+  blockCoachNote: "",
   tabs: [],
   archives: []
 };
@@ -1257,7 +1453,64 @@ var activeWeek = 1;
 var modalMode = "";
 var renameExIdx = -1;
 var focusedSetMap = {};
+var expandedNotesMap = {};
 var lastReportData = null;
+
+var BUILTIN_EXERCISES = [
+  { name: "Barbell Bench Press", mode: "weighted" },
+  { name: "Incline Dumbbell Press", mode: "weighted" },
+  { name: "Flat Dumbbell Press", mode: "weighted" },
+  { name: "Cable Chest Fly", mode: "weighted" },
+  { name: "Dips", mode: "bodyweight" },
+  { name: "Assisted Dips", mode: "assisted" },
+  { name: "Push-Ups", mode: "bodyweight" },
+  { name: "Overhead Barbell Press", mode: "weighted" },
+  { name: "Dumbbell Shoulder Press", mode: "weighted" },
+  { name: "Dumbbell Lateral Raise", mode: "weighted" },
+  { name: "Cable Lateral Raise", mode: "weighted" },
+  { name: "Rear Delt Fly", mode: "weighted" },
+  { name: "Face Pulls", mode: "weighted" },
+  { name: "Tricep Rope Pushdown", mode: "weighted" },
+  { name: "Overhead Tricep Extension", mode: "weighted" },
+  { name: "Skull Crushers", mode: "weighted" },
+  { name: "Pull-Ups", mode: "bodyweight" },
+  { name: "Assisted Pull-Ups", mode: "assisted" },
+  { name: "Chin-Ups", mode: "bodyweight" },
+  { name: "Lat Pulldown", mode: "weighted" },
+  { name: "Barbell Bent-Over Row", mode: "weighted" },
+  { name: "Single-Arm Dumbbell Row", mode: "weighted" },
+  { name: "Seated Cable Row", mode: "weighted" },
+  { name: "Chest-Supported Row", mode: "weighted" },
+  { name: "Barbell Bicep Curl", mode: "weighted" },
+  { name: "Incline Dumbbell Curl", mode: "weighted" },
+  { name: "Hammer Curl", mode: "weighted" },
+  { name: "Preacher Curl", mode: "weighted" },
+  { name: "Barbell Back Squat", mode: "weighted" },
+  { name: "Front Squat", mode: "weighted" },
+  { name: "Hack Squat", mode: "weighted" },
+  { name: "Leg Press", mode: "weighted" },
+  { name: "Bulgarian Split Squat", mode: "weighted" },
+  { name: "Walking Lunges", mode: "weighted" },
+  { name: "Romanian Deadlift", mode: "weighted" },
+  { name: "Conventional Deadlift", mode: "weighted" },
+  { name: "Hip Thrust", mode: "weighted" },
+  { name: "Leg Extension", mode: "weighted" },
+  { name: "Lying Leg Curl", mode: "weighted" },
+  { name: "Seated Leg Curl", mode: "weighted" },
+  { name: "Standing Calf Raise", mode: "weighted" },
+  { name: "Seated Calf Raise", mode: "weighted" },
+  { name: "Hanging Leg Raise", mode: "bodyweight" },
+  { name: "Cable Crunch", mode: "weighted" },
+  { name: "Ab Wheel Rollout", mode: "bodyweight" },
+  { name: "Outdoor Run", mode: "running" },
+  { name: "Treadmill Run", mode: "running" },
+  { name: "5K Run", mode: "running" },
+  { name: "10K Run", mode: "running" },
+  { name: "Interval Sprints", mode: "running" },
+  { name: "Tempo Run", mode: "running" },
+  { name: "Easy Recovery Run", mode: "running" },
+  { name: "StairMaster", mode: "levels" }
+];
 
 function getDisplayName() {
   var n = String(profile.name || "").trim();
@@ -1300,6 +1553,7 @@ function applyIdentityUI() {
   var mainEl = document.getElementById("brand-main");
   var footEl = document.getElementById("offline-lbl");
   var setLbl = document.getElementById("settings-name-lbl");
+  var bkLbl = document.getElementById("bk-last-lbl");
 
   if (markEl) markEl.textContent = getMonogram();
   if (mainEl) mainEl.textContent = dispName;
@@ -1308,6 +1562,9 @@ function applyIdentityUI() {
   }
   if (setLbl) {
     setLbl.textContent = String(profile.name || "").trim() || DEFAULT_BRAND;
+  }
+  if (bkLbl) {
+    bkLbl.textContent = profile.lastBackup ? profile.lastBackup : "Never";
   }
   updateGreeting();
   applyTimerSettingUI();
@@ -1336,6 +1593,34 @@ document.addEventListener("visibilitychange", function() {
   }
 });
 
+// Auto-Rolling Safety Snapshots (keeps up to 3 checkpoints)
+function recordAutoSnapshot(reason) {
+  try {
+    if (!profile || !Array.isArray(profile.tabs) || profile.tabs.length === 0) return;
+    var snaps = [];
+    try {
+      var raw = localStorage.getItem(SNAP_KEY);
+      if (raw) snaps = JSON.parse(raw);
+      if (!Array.isArray(snaps)) snaps = [];
+    } catch (e) { snaps = []; }
+
+    var now = new Date();
+    var stamp = now.toLocaleDateString("en-NZ", { day: "numeric", month: "short" }) + " " +
+                String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    var serialized = JSON.stringify(profile);
+
+    if (snaps.length > 0 && snaps[0].payload === serialized) return;
+
+    snaps.unshift({
+      time: stamp,
+      reason: reason || "Auto Checkpoint",
+      payload: serialized
+    });
+    if (snaps.length > 3) snaps = snaps.slice(0, 3);
+    localStorage.setItem(SNAP_KEY, JSON.stringify(snaps));
+  } catch (e) {}
+}
+
 function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(profile)); } catch (e) {}
 }
@@ -1346,6 +1631,8 @@ function normalizeToProfile(parsed) {
     return {
       name: typeof parsed.name === "string" ? parsed.name.trim() : "",
       timerEnabled: typeof parsed.timerEnabled === "boolean" ? parsed.timerEnabled : true,
+      lastBackup: typeof parsed.lastBackup === "string" ? parsed.lastBackup : "",
+      blockCoachNote: typeof parsed.blockCoachNote === "string" ? parsed.blockCoachNote : "",
       tabs: parsed.tabs,
       archives: Array.isArray(parsed.archives) ? parsed.archives : []
     };
@@ -1356,6 +1643,8 @@ function normalizeToProfile(parsed) {
       return {
         name: typeof pick.name === "string" ? pick.name.trim() : "",
         timerEnabled: true,
+        lastBackup: "",
+        blockCoachNote: "",
         tabs: pick.tabs,
         archives: Array.isArray(pick.archives) ? pick.archives : []
       };
@@ -1380,10 +1669,10 @@ function profileHasContent(p) {
 
   if (loaded) {
     profile = loaded;
+    recordAutoSnapshot("Session Start");
     return;
   }
 
-  // Check if user has an earlier personal key saved on this device
   try {
     var legacyKeys = ["caleb_personal_workouts_v1", "caleb_workouts_v1", "cw_workouts_v1", "personal_workouts_v1", "workout_tracker_v1"];
     for (var c = 0; c < legacyKeys.length; c++) {
@@ -1394,6 +1683,7 @@ function profileHasContent(p) {
         if (norm && profileHasContent(norm)) {
           profile = norm;
           save();
+          recordAutoSnapshot("Recovered Key");
           var banner = document.getElementById("rec-banner");
           var txt = document.getElementById("rec-banner-txt");
           if (banner && txt) {
@@ -1415,6 +1705,55 @@ function shortToday() {
   return d.getDate() + " " + months[d.getMonth()];
 }
 
+// Running Duration & Pace Helpers
+function parseDurationMinutes(str) {
+  var s = String(str || "").trim();
+  if (!s) return null;
+  if (s.indexOf(":") !== -1) {
+    var parts = s.split(":");
+    if (parts.length === 2) {
+      var m = parseFloat(parts[0]);
+      var sec = parseFloat(parts[1]);
+      if (!isNaN(m) && !isNaN(sec) && sec >= 0 && sec < 60) {
+        return m + (sec / 60);
+      }
+    } else if (parts.length === 3) {
+      var h = parseFloat(parts[0]);
+      var m2 = parseFloat(parts[1]);
+      var sec2 = parseFloat(parts[2]);
+      if (!isNaN(h) && !isNaN(m2) && !isNaN(sec2)) {
+        return (h * 60) + m2 + (sec2 / 60);
+      }
+    }
+    return null;
+  }
+  var num = parseFloat(s);
+  return (!isNaN(num) && num > 0) ? num : null;
+}
+
+function formatPaceMinPerKm(paceDecimal) {
+  if (!paceDecimal || paceDecimal <= 0 || !isFinite(paceDecimal)) return "";
+  var totalSec = Math.round(paceDecimal * 60);
+  var mins = Math.floor(totalSec / 60);
+  var secs = totalSec % 60;
+  return mins + ":" + (secs < 10 ? "0" : "") + secs + " /km";
+}
+
+function computeRunMetrics(distStr, timeStr) {
+  var dist = parseFloat(String(distStr || "").trim());
+  var mins = parseDurationMinutes(timeStr);
+  if (isNaN(dist) || dist <= 0 || !mins || mins <= 0) return null;
+  var pace = mins / dist;
+  var speed = dist / (mins / 60);
+  return {
+    dist: dist,
+    mins: mins,
+    pace: pace,
+    paceStr: formatPaceMinPerKm(pace),
+    speedStr: (Math.round(speed * 10) / 10) + " km/h"
+  };
+}
+
 function showView(name) {
   currentView = name;
   document.getElementById("view-home").style.display = name === "home" ? "flex" : "none";
@@ -1427,6 +1766,7 @@ function showView(name) {
 function openSplitFromHome(idx) {
   activeTabIdx = idx;
   focusedSetMap = {};
+  expandedNotesMap = {};
   showView("card");
   renderCard();
 }
@@ -1453,7 +1793,9 @@ function renderHome() {
 
       if (isPrimary && primaryCount < 2) {
         primaryCount++;
-        var subTag = lowName.indexOf("lower") !== -1 ? "Legs & Core Focus" : (lowName.indexOf("upper") !== -1 ? "Chest, Back & Arms" : "Training Split");
+        var subTag = lowName.indexOf("run") !== -1 || lowName.indexOf("cardio") !== -1
+          ? "Endurance & Conditioning"
+          : (lowName.indexOf("lower") !== -1 ? "Legs & Core Focus" : (lowName.indexOf("upper") !== -1 ? "Chest, Back & Arms" : "Training Split"));
         primaryHtml += "<button type='button' class='split-hero-btn' onclick='openSplitFromHome(" + i + ")'>" +
                        "<div>" +
                        "<div class='split-hero-eyebrow'>" + subTag + "</div>" +
@@ -1499,7 +1841,8 @@ function getWeekSets(ex, w) {
     ex.weeks[w] = arr;
     return arr;
   }
-  ex.weeks[w] = [{ w: "", r: "" }, { w: "", r: "" }, { w: "", r: "" }];
+  var defaultRows = (ex.mode === "running") ? [{ w: "", r: "" }] : [{ w: "", r: "" }, { w: "", r: "" }, { w: "", r: "" }];
+  ex.weeks[w] = defaultRows;
   return ex.weeks[w];
 }
 
@@ -1517,6 +1860,27 @@ function weekHasData(ex, w) {
 
 function getExercisePB(ex) {
   var mode = ex.mode || "weighted";
+  if (mode === "running") {
+    var longestKm = 0;
+    var fastestPace = null;
+    for (var wr = 1; wr <= 8; wr++) {
+      var entR = ex.weeks[wr];
+      if (!Array.isArray(entR)) continue;
+      for (var ir = 0; ir < entR.length; ir++) {
+        var dVal = parseFloat(entR[ir].w);
+        if (!isNaN(dVal) && dVal > longestKm) longestKm = dVal;
+        var m = computeRunMetrics(entR[ir].w, entR[ir].r);
+        if (m && (fastestPace === null || m.pace < fastestPace)) {
+          fastestPace = m.pace;
+        }
+      }
+    }
+    if (fastestPace !== null && longestKm > 0) {
+      return "Best: " + formatPaceMinPerKm(fastestPace) + " · " + longestKm + "km";
+    }
+    if (longestKm > 0) return "Longest: " + longestKm + "km";
+    return "";
+  }
   if (mode === "levels") {
     var bestLvl = 0;
     for (var w0 = 1; w0 <= 8; w0++) {
@@ -1583,7 +1947,7 @@ function highestLoggedWeek() {
 function cycleExMode(exIdx) {
   var ex = profile.tabs[activeTabIdx].exercises[exIdx];
   if (!ex) return;
-  var order = ["weighted", "bodyweight", "assisted", "levels"];
+  var order = ["weighted", "bodyweight", "assisted", "running", "levels"];
   var cur = order.indexOf(ex.mode || "weighted");
   ex.mode = order[(cur + 1) % order.length];
   save(); renderCard();
@@ -1592,6 +1956,145 @@ function cycleExMode(exIdx) {
 function focusSet(exIdx, setIdx) {
   focusedSetMap[exIdx] = setIdx;
 }
+
+// Zero-Space Note Controls
+function toggleExNote(exIdx) {
+  var ex = profile.tabs[activeTabIdx].exercises[exIdx];
+  if (!ex) return;
+  var isOpen = Boolean(expandedNotesMap[exIdx] || (ex.note && ex.note.trim()));
+  if (isOpen && (!ex.note || !ex.note.trim())) {
+    expandedNotesMap[exIdx] = false;
+  } else {
+    expandedNotesMap[exIdx] = true;
+  }
+  renderCard();
+  setTimeout(function() {
+    var el = document.getElementById("note-in-" + exIdx);
+    if (el) el.focus();
+  }, 30);
+}
+
+function updateExNote(exIdx, val) {
+  var ex = profile.tabs[activeTabIdx].exercises[exIdx];
+  if (!ex) return;
+  ex.note = val;
+  save();
+}
+
+function blurExNote(exIdx) {
+  var ex = profile.tabs[activeTabIdx].exercises[exIdx];
+  if (!ex) return;
+  if (!ex.note || !ex.note.trim()) {
+    ex.note = "";
+    expandedNotesMap[exIdx] = false;
+    save();
+    renderCard();
+  }
+}
+
+// Cross-Block Exercise History Drawer
+function getPastArchiveMatches(exName) {
+  var target = String(exName || "").trim().toLowerCase();
+  if (!target || !Array.isArray(profile.archives)) return [];
+  var hits = [];
+  for (var a = profile.archives.length - 1; a >= 0; a--) {
+    var arch = profile.archives[a];
+    if (!arch || !Array.isArray(arch.tabs)) continue;
+    for (var t = 0; t < arch.tabs.length; t++) {
+      var exs = arch.tabs[t].exercises || [];
+      for (var e = 0; e < exs.length; e++) {
+        if (String(exs[e].name || "").trim().toLowerCase() === target) {
+          hits.push({
+            blockNum: a + 1,
+            date: arch.date,
+            ex: exs[e]
+          });
+        }
+      }
+    }
+  }
+  return hits;
+}
+
+function formatWeekSummaryLine(ex, w) {
+  var sets = ex.weeks[w];
+  if (!Array.isArray(sets)) return "";
+  var mode = ex.mode || "weighted";
+  var parts = [];
+  for (var i = 0; i < sets.length; i++) {
+    var wStr = String(sets[i].w || "").trim();
+    var rStr = String(sets[i].r || "").trim();
+    if (!wStr && !rStr) continue;
+    if (mode === "running") {
+      var m = computeRunMetrics(wStr, rStr);
+      parts.push((wStr ? wStr + "km" : "-") + (rStr ? " in " + rStr : "") + (m ? " (" + m.paceStr + ")" : ""));
+    } else if (mode === "levels") {
+      parts.push((wStr ? "Lvl " + wStr : "-") + (rStr ? " · " + rStr : ""));
+    } else if (mode === "bodyweight" && !wStr) {
+      parts.push(rStr + " reps");
+    } else {
+      parts.push((wStr ? wStr + "kg" : "-") + "×" + (rStr || "-"));
+    }
+  }
+  return parts.join(" · ");
+}
+
+function openHistoryModal(exIdx) {
+  var ex = profile.tabs[activeTabIdx].exercises[exIdx];
+  if (!ex) return;
+  document.getElementById("hist-modal-title").textContent = ex.name + " · History";
+  var html = "";
+
+  var pb = getExercisePB(ex);
+  if (pb) {
+    html += "<div class='hist-pb-banner'>&#127942; Current Block " + esc(pb) + "</div>";
+  }
+
+  var curRows = "";
+  for (var w = 8; w >= 1; w--) {
+    var line = formatWeekSummaryLine(ex, w);
+    if (line) {
+      curRows += "<div class='hist-row'><div class='hist-row-top'>Current Block &bull; Week " + w + "</div>" +
+                 "<div class='hist-row-val'>" + esc(line) + "</div></div>";
+    }
+  }
+  if (curRows) {
+    html += curRows;
+  } else {
+    html += "<div class='empty' style='padding:14px 6px;'>No sets logged for this exercise in the current block yet.</div>";
+  }
+
+  var archHits = getPastArchiveMatches(ex.name);
+  if (archHits.length > 0) {
+    html += "<div class='rev-split-hdr'>Previous 8-Week Blocks</div>";
+    for (var h = 0; h < archHits.length; h++) {
+      var hit = archHits[h];
+      var lastLine = "";
+      for (var aw = 8; aw >= 1; aw--) {
+        lastLine = formatWeekSummaryLine(hit.ex, aw);
+        if (lastLine) {
+          lastLine = "W" + aw + ": " + lastLine;
+          break;
+        }
+      }
+      var archPb = getExercisePB(hit.ex);
+      html += "<div class='hist-row'>" +
+              "<div class='hist-row-top'>Block #" + hit.blockNum + " (" + esc(hit.date) + ")" + (archPb ? " &bull; " + esc(archPb) : "") + "</div>" +
+              "<div class='hist-row-val'>" + esc(lastLine || "Logged in archive") + "</div>" +
+              "</div>";
+    }
+  }
+
+  document.getElementById("hist-modal-body").innerHTML = html;
+  document.getElementById("hist-modal-bg").className = "modal-backdrop open";
+}
+
+document.getElementById("hist-close").onclick = function() {
+  document.getElementById("hist-modal-bg").className = "modal-backdrop";
+};
+document.getElementById("hist-modal-bg").onclick = function(e) {
+  if (e.target === this) this.className = "modal-backdrop";
+};
 
 // Enforce maximum of 4 exercises per linked chain (Superset = 2, Tri-Set = 3, Giant Set = 4)
 function sanitizeChains(list) {
@@ -1631,6 +2134,7 @@ function renderSingleExCard(ex, j, list, ssLabel) {
   var sets = getWeekSets(ex, activeWeek);
   var mode = ex.mode || "weighted";
   var pbLabel = getExercisePB(ex);
+  var hasArchHistory = getPastArchiveMatches(ex.name).length > 0;
 
   var prevTxt = "";
   if (activeWeek > 1 && weekHasData(ex, activeWeek - 1)) {
@@ -1638,7 +2142,10 @@ function renderSingleExCard(ex, j, list, ssLabel) {
     var parts = [];
     for (var p = 0; p < prevSets.length; p++) {
       if (prevSets[p].w || prevSets[p].r) {
-        if (mode === "levels") {
+        if (mode === "running") {
+          var pm = computeRunMetrics(prevSets[p].w, prevSets[p].r);
+          parts.push((prevSets[p].w ? prevSets[p].w + "km" : "-") + (prevSets[p].r ? " · " + prevSets[p].r : "") + (pm ? " (" + pm.paceStr + ")" : ""));
+        } else if (mode === "levels") {
           parts.push((prevSets[p].w ? "Lvl " + prevSets[p].w : "-") + (prevSets[p].r ? " · " + prevSets[p].r : ""));
         } else if (mode === "bodyweight" && !prevSets[p].w) {
           parts.push((prevSets[p].r || "-") + " reps");
@@ -1650,26 +2157,32 @@ function renderSingleExCard(ex, j, list, ssLabel) {
     if (parts.length) prevTxt = "Last W" + (activeWeek - 1) + ": " + parts.join(" · ");
   }
 
-  var wtColHdr = mode === "levels" ? "Level" : (mode === "assisted" ? "Assist (kg)" : (mode === "bodyweight" ? "+Wt (kg)" : "Weight (kg)"));
-  var secondColHdr = mode === "levels" ? "Time / Steps" : "Reps";
-  var wtPlaceholder = mode === "levels" ? "lvl" : (mode === "assisted" ? "asst" : (mode === "bodyweight" ? "0" : "kg"));
-  var secondPlaceholder = mode === "levels" ? "mins" : "reps";
-  var secondInputMode = mode === "levels" ? "text" : "numeric";
+  var firstColHdr = mode === "running" ? "Run" : "Set";
+  var wtColHdr = mode === "running" ? "Dist (km)" : (mode === "levels" ? "Level" : (mode === "assisted" ? "Assist (kg)" : (mode === "bodyweight" ? "+Wt (kg)" : "Weight (kg)")));
+  var secondColHdr = mode === "running" ? "Time (mm:ss)" : (mode === "levels" ? "Time / Steps" : "Reps");
+  var wtPlaceholder = mode === "running" ? "5.0" : (mode === "levels" ? "lvl" : (mode === "assisted" ? "asst" : (mode === "bodyweight" ? "0" : "kg")));
+  var secondPlaceholder = mode === "running" ? "24:30" : (mode === "levels" ? "mins" : "reps");
+  var secondInputMode = (mode === "levels" || mode === "running") ? "text" : "numeric";
   var focusedSet = typeof focusedSetMap[j] === "number" ? focusedSetMap[j] : -1;
 
-  var setsHtml = "<div class='set-hdr'><div>Set</div><div>" + wtColHdr + "</div><div>" + secondColHdr + "</div><div></div></div>";
+  var setsHtml = "<div class='set-hdr'><div>" + firstColHdr + "</div><div>" + wtColHdr + "</div><div>" + secondColHdr + "</div><div></div></div>";
   for (var s = 0; s < sets.length; s++) {
     var activeCls = s === focusedSet ? " class='active-set-in'" : "";
     setsHtml += "<div class='set-row'>" +
                 "<div class='set-lbl'>" + (s + 1) + "</div>" +
-                "<input type='number' step='0.5' inputmode='decimal'" + activeCls + " placeholder='" + wtPlaceholder + "' value='" + esc(sets[s].w) + "' onfocus='focusSet(" + j + "," + s + ")' oninput='updSet(" + j + "," + s + ",\"w\",this.value)'>" +
+                "<input type='number' step='0.1' inputmode='decimal'" + activeCls + " placeholder='" + wtPlaceholder + "' value='" + esc(sets[s].w) + "' onfocus='focusSet(" + j + "," + s + ")' oninput='updSet(" + j + "," + s + ",\"w\",this.value)'>" +
                 "<input type='text' inputmode='" + secondInputMode + "'" + activeCls + " placeholder='" + secondPlaceholder + "' value='" + esc(sets[s].r) + "' onfocus='focusSet(" + j + "," + s + ")' oninput='updSet(" + j + "," + s + ",\"r\",this.value)'>" +
                 (sets.length > 1 ? "<button type='button' class='set-rm' onclick='rmSet(" + j + "," + s + ")'>&times;</button>" : "<div></div>") +
+                (mode === "running" ? "<div class='pace-pill-row' id='pace-pill-" + j + "-" + s + "'" + (computeRunMetrics(sets[s].w, sets[s].r) ? "" : " style='display:none;'") + ">" +
+                  (function() {
+                    var rm = computeRunMetrics(sets[s].w, sets[s].r);
+                    return rm ? ("Pace: " + rm.paceStr + "  •  Speed: " + rm.speedStr) : "";
+                  })() + "</div>" : "") +
                 "</div>";
   }
 
-  var modeLabel = mode === "levels" ? "StairMaster · Levels" : (mode === "assisted" ? "Assisted" : (mode === "bodyweight" ? "Bodyweight" : "Weighted"));
-  var modeCls = mode === "levels" ? "mode-pill levels" : (mode === "assisted" ? "mode-pill asst" : (mode === "bodyweight" ? "mode-pill bw" : "mode-pill"));
+  var modeLabel = mode === "running" ? "Running · Cardio" : (mode === "levels" ? "StairMaster · Levels" : (mode === "assisted" ? "Assisted" : (mode === "bodyweight" ? "Bodyweight" : "Weighted")));
+  var modeCls = mode === "running" ? "mode-pill run" : (mode === "levels" ? "mode-pill levels" : (mode === "assisted" ? "mode-pill asst" : (mode === "bodyweight" ? "mode-pill bw" : "mode-pill")));
 
   var ssPill = ssLabel ? "<span class='ss-pill'>" + ssLabel + "</span>" : "";
   var isLinked = Boolean(ex.ssWithNext || (j > 0 && list[j - 1] && list[j - 1].ssWithNext));
@@ -1689,10 +2202,22 @@ function renderSingleExCard(ex, j, list, ssLabel) {
     linkBtnsHtml += "<button type='button' class='ss-link-btn active-link' onclick='unlinkExercise(" + j + ")' title='Disconnect this exercise from group'>Unlink</button>";
   }
 
+  var hasNote = Boolean((ex.note && ex.note.trim()) || expandedNotesMap[j]);
+  var noteBtnHtml = !hasNote
+    ? "<button type='button' class='meta-chip-btn' onclick='toggleExNote(" + j + ")'>+ Note</button>"
+    : "";
+  var histBtnHtml = "<button type='button' class='meta-chip-btn" + (hasArchHistory ? " has-hist" : "") + "' onclick='openHistoryModal(" + j + ")'>History</button>";
+
   var metaHtml = "<div class='ex-meta-row'>" +
-                 "<button type='button' class='" + modeCls + "' onclick='cycleExMode(" + j + ")' title='Tap to switch Weighted / Bodyweight / Assisted / Levels'>" + modeLabel + "</button>" +
+                 "<button type='button' class='" + modeCls + "' onclick='cycleExMode(" + j + ")' title='Tap to switch Weighted / Bodyweight / Assisted / Running / Levels'>" + modeLabel + "</button>" +
+                 noteBtnHtml +
+                 histBtnHtml +
                  linkBtnsHtml +
                  "</div>";
+
+  var noteStripHtml = hasNote
+    ? "<div class='ex-note-bar'><input type='text' class='ex-note-input' id='note-in-" + j + "' placeholder='Cue, seat setting, or target pace...' value='" + esc(ex.note || "") + "' oninput='updateExNote(" + j + ",this.value)' onblur='blurExNote(" + j + ")'></div>"
+    : "";
 
   var badgeHtml = "";
   if (prevTxt || pbLabel) {
@@ -1702,11 +2227,15 @@ function renderSingleExCard(ex, j, list, ssLabel) {
                 "</div>";
   }
 
-  var nudgeHtml = mode === "levels"
-    ? "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", -1)'>-1 Lvl</button>" +
-      "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", 1)'>+1 Lvl</button>"
-    : "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", -2.5)'>-2.5kg</button>" +
-      "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", 2.5)'>+2.5kg</button>";
+  var addRowLbl = mode === "running" ? "+ Add Interval / Run" : "+ Add Set";
+  var nudgeHtml = mode === "running"
+    ? "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", -0.5)'>-0.5km</button>" +
+      "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", 0.5)'>+0.5km</button>"
+    : (mode === "levels"
+      ? "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", -1)'>-1 Lvl</button>" +
+        "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", 1)'>+1 Lvl</button>"
+      : "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", -2.5)'>-2.5kg</button>" +
+        "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", 2.5)'>+2.5kg</button>");
 
   return "<div class='ex-card'>" +
          "<div class='ex-top'>" +
@@ -1719,10 +2248,11 @@ function renderSingleExCard(ex, j, list, ssLabel) {
          "<button type='button' class='ex-del' onclick='delExercise(" + j + ")'>&times;</button>" +
          "</div></div>" +
          metaHtml +
+         noteStripHtml +
          badgeHtml +
          setsHtml +
          "<div class='ex-foot'>" +
-         "<button type='button' class='add-set-btn' onclick='addSet(" + j + ")'>+ Add Set</button>" +
+         "<button type='button' class='add-set-btn' onclick='addSet(" + j + ")'>" + addRowLbl + "</button>" +
          "<div class='nudge-grp'>" + nudgeHtml + "</div></div></div>";
 }
 
@@ -1769,7 +2299,7 @@ function renderCard() {
 
   var eHtml = "";
   if (!tab || tab.exercises.length === 0) {
-    eHtml = "<div class='empty'>Add exercises below — they carry across Weeks 1–8 automatically.</div>";
+    eHtml = "<div class='empty'>Add exercises or runs below — they carry across Weeks 1–8 automatically.</div>";
   } else {
     var list = tab.exercises;
     var j = 0;
@@ -1821,10 +2351,146 @@ function renderCard() {
   }
 }
 
+// Smart Exercise Autocomplete Engine
+function getAutocompletePool() {
+  var map = {};
+  var results = [];
+
+  function addCandidate(name, mode, isPast) {
+    var clean = String(name || "").trim();
+    if (!clean) return;
+    var key = clean.toLowerCase();
+    if (map[key]) {
+      if (isPast) map[key].isPast = true;
+      return;
+    }
+    var item = { name: clean, mode: mode || "weighted", isPast: Boolean(isPast) };
+    map[key] = item;
+    results.push(item);
+  }
+
+  if (Array.isArray(profile.tabs)) {
+    for (var t = 0; t < profile.tabs.length; t++) {
+      var exs = profile.tabs[t].exercises || [];
+      for (var e = 0; e < exs.length; e++) {
+        addCandidate(exs[e].name, exs[e].mode || "weighted", true);
+      }
+    }
+  }
+  if (Array.isArray(profile.archives)) {
+    for (var a = 0; a < profile.archives.length; a++) {
+      var aTabs = profile.archives[a].tabs || [];
+      for (var at = 0; at < aTabs.length; at++) {
+        var aExs = aTabs[at].exercises || [];
+        for (var ae = 0; ae < aExs.length; ae++) {
+          addCandidate(aExs[ae].name, aExs[ae].mode || "weighted", true);
+        }
+      }
+    }
+  }
+  for (var b = 0; b < BUILTIN_EXERCISES.length; b++) {
+    addCandidate(BUILTIN_EXERCISES[b].name, BUILTIN_EXERCISES[b].mode, false);
+  }
+  return results;
+}
+
+function detectExerciseMode(name, explicitMode) {
+  if (explicitMode) return explicitMode;
+  if (/stair|master|stepmill/i.test(name)) return "levels";
+  if (/\b(run|running|jog|sprint|5k|10k|half marathon|marathon|treadmill)\b/i.test(name)) return "running";
+  if (/\b(assisted)\b/i.test(name)) return "assisted";
+  if (/\b(push-?up|pull-?up|chin-?up|plank|rollout|crunch|leg raise)\b/i.test(name)) return "bodyweight";
+  return "weighted";
+}
+
+function addExerciseByName(rawName, explicitMode) {
+  var name = String(rawName || "").trim();
+  if (!name) return;
+  var mode = detectExerciseMode(name, explicitMode);
+  profile.tabs[activeTabIdx].exercises.push({
+    name: name,
+    note: "",
+    weeks: {},
+    ssWithNext: false,
+    mode: mode
+  });
+  document.getElementById("new-ex-name").value = "";
+  closeAutocomplete();
+  save();
+  renderCard();
+}
+
+function closeAutocomplete() {
+  var box = document.getElementById("ac-list");
+  if (box) {
+    box.className = "ac-list";
+    box.innerHTML = "";
+  }
+}
+
+function renderAutocomplete(query) {
+  var q = String(query || "").trim().toLowerCase();
+  var box = document.getElementById("ac-list");
+  if (!box) return;
+  if (!q) {
+    closeAutocomplete();
+    return;
+  }
+
+  var pool = getAutocompletePool();
+  var matches = [];
+  for (var i = 0; i < pool.length; i++) {
+    if (pool[i].name.toLowerCase().indexOf(q) !== -1) {
+      matches.push(pool[i]);
+    }
+  }
+  matches.sort(function(a, b) {
+    if (a.isPast !== b.isPast) return a.isPast ? -1 : 1;
+    var aStarts = a.name.toLowerCase().indexOf(q) === 0;
+    var bStarts = b.name.toLowerCase().indexOf(q) === 0;
+    if (aStarts !== bStarts) return aStarts ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
+
+  matches = matches.slice(0, 7);
+  if (matches.length === 0) {
+    closeAutocomplete();
+    return;
+  }
+
+  var html = "";
+  for (var m = 0; m < matches.length; m++) {
+    var item = matches[m];
+    var tagLbl = item.isPast ? "Logged Before" : (item.mode === "running" ? "Running" : (item.mode === "levels" ? "Levels" : "Library"));
+    html += "<button type='button' class='ac-item' onmousedown='addExerciseByName(\"" + esc(item.name) + "\",\"" + esc(item.mode) + "\")'>" +
+            "<span class='ac-name'>" + esc(item.name) + "</span>" +
+            "<span class='ac-tag" + (item.isPast ? " past" : "") + "'>" + tagLbl + "</span>" +
+            "</button>";
+  }
+  box.innerHTML = html;
+  box.className = "ac-list open";
+}
+
+var newExInput = document.getElementById("new-ex-name");
+newExInput.addEventListener("input", function() {
+  renderAutocomplete(this.value);
+});
+newExInput.addEventListener("blur", function() {
+  setTimeout(closeAutocomplete, 160);
+});
+newExInput.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    addExerciseByName(this.value, "");
+  } else if (e.key === "Escape") {
+    closeAutocomplete();
+  }
+});
+
 // Screen-Lock-Safe Rest Timer with Audio Chime
 var tmrEndTime = 0;
 var tmrRemainingMs = 0;
-var tmrState = "idle"; // idle | running | paused | done
+var tmrState = "idle";
 var tmrInterval = null;
 
 function playRestChime() {
@@ -1942,8 +2608,11 @@ function stopRestTimer() {
 }
 
 // 8-Week Final Progress Tracker & Review Builder
-function openReview(tabsSource, labelTitle) {
+function openReview(tabsSource, labelTitle, isArchiveView) {
   var totalSets = 0;
+  var totalVolumeKg = 0;
+  var totalRunKm = 0;
+  var fastestOverallPace = null;
   var activeWeeksMap = {};
   var improvedCount = 0;
   var totalTracked = 0;
@@ -1967,6 +2636,7 @@ function openReview(tabsSource, labelTitle) {
         var wkTopW = null;
         var wkTopR = null;
         var wkTopE1RM = 0;
+        var wkBestPace = null;
 
         for (var s = 0; s < sets.length; s++) {
           var wStr = String(sets[s].w || "").trim();
@@ -1978,7 +2648,21 @@ function openReview(tabsSource, labelTitle) {
           var wNum = parseFloat(wStr);
           var rNum = parseFloat(rStr);
 
-          if (mode === "levels") {
+          if (mode === "running") {
+            if (!isNaN(wNum) && wNum > 0) {
+              totalRunKm += wNum;
+              var rm = computeRunMetrics(wStr, rStr);
+              var curPace = rm ? rm.pace : null;
+              if (curPace && (fastestOverallPace === null || curPace < fastestOverallPace)) {
+                fastestOverallPace = curPace;
+              }
+              if (wkTopW === null || (curPace !== null && (wkBestPace === null || curPace < wkBestPace)) || (wkBestPace === null && wNum > wkTopW)) {
+                wkTopW = wNum;
+                wkTopR = rStr || null;
+                wkBestPace = curPace;
+              }
+            }
+          } else if (mode === "levels") {
             if (!isNaN(wNum) && wNum > 0) {
               if (wkTopW === null || wNum > wkTopW) {
                 wkTopW = wNum;
@@ -2001,6 +2685,9 @@ function openReview(tabsSource, labelTitle) {
             }
           } else {
             if (!isNaN(wNum) && wNum > 0) {
+              if (!isNaN(rNum) && rNum > 0) {
+                totalVolumeKg += (wNum * rNum);
+              }
               var est = (!isNaN(rNum) && rNum > 0) ? wNum * (1 + rNum / 30) : wNum;
               if (wkTopW === null || wNum > wkTopW || (wNum === wkTopW && est > wkTopE1RM)) {
                 wkTopW = wNum;
@@ -2012,7 +2699,7 @@ function openReview(tabsSource, labelTitle) {
         }
 
         if (wkTopW !== null || wkTopR !== null) {
-          weeklyTops.push({ w: w, weight: wkTopW, reps: wkTopR, e1rm: wkTopE1RM });
+          weeklyTops.push({ w: w, weight: wkTopW, reps: wkTopR, e1rm: wkTopE1RM, pace: wkBestPace });
         }
       }
 
@@ -2022,7 +2709,13 @@ function openReview(tabsSource, labelTitle) {
       var peak = first;
       for (var k = 1; k < weeklyTops.length; k++) {
         var cand = weeklyTops[k];
-        if (mode === "levels") {
+        if (mode === "running") {
+          if (cand.pace !== null && peak.pace !== null) {
+            if (cand.pace <= peak.pace) peak = cand;
+          } else if (cand.weight >= peak.weight) {
+            peak = cand;
+          }
+        } else if (mode === "levels") {
           if (cand.weight >= peak.weight) peak = cand;
         } else if (mode === "bodyweight" && first.weight === 0 && cand.weight === 0) {
           if ((cand.reps || 0) >= (peak.reps || 0)) peak = cand;
@@ -2044,7 +2737,34 @@ function openReview(tabsSource, labelTitle) {
       var gainRatio = 0;
       var e1rmLine = "";
 
-      if (mode === "levels") {
+      if (mode === "running") {
+        if (first.pace && peak.pace) {
+          startStr = first.weight + "km @ " + formatPaceMinPerKm(first.pace) + " (W" + first.w + ")";
+          peakStr = peak.weight + "km @ " + formatPaceMinPerKm(peak.pace) + " (W" + peak.w + ")";
+          var secSaved = Math.round((first.pace - peak.pace) * 60);
+          if (secSaved > 0) {
+            isImproved = true;
+            var runPct = Math.max(1, Math.round(((first.pace - peak.pace) / first.pace) * 100));
+            deltaTxt = "-" + secSaved + "s /km (+" + runPct + "%)";
+            baseRatio = Math.max(15, Math.min(100, Math.round((peak.pace / first.pace) * 100)));
+            gainRatio = Math.max(0, 100 - baseRatio);
+            if (!bestWin || runPct > bestWin.pct) {
+              bestWin = { name: ex.name, pct: runPct, summary: formatPaceMinPerKm(first.pace) + " → " + formatPaceMinPerKm(peak.pace) };
+            }
+          }
+        } else {
+          startStr = first.weight + "km (W" + first.w + ")";
+          peakStr = peak.weight + "km (W" + peak.w + ")";
+          var dJump = Math.round((peak.weight - first.weight) * 10) / 10;
+          if (dJump > 0) {
+            isImproved = true;
+            var dPct = first.weight > 0 ? Math.round((dJump / first.weight) * 100) : 0;
+            deltaTxt = "+" + dJump + "km (+" + dPct + "%)";
+            baseRatio = peak.weight > 0 ? Math.max(15, Math.min(100, Math.round((first.weight / peak.weight) * 100))) : 100;
+            gainRatio = Math.max(0, 100 - baseRatio);
+          }
+        }
+      } else if (mode === "levels") {
         var lDiff = Math.round((peak.weight - first.weight) * 10) / 10;
         var lPct = first.weight > 0 ? Math.round((lDiff / first.weight) * 100) : 0;
         startStr = "Level " + first.weight + (first.reps ? " (" + first.reps + ")" : "") + " (W" + first.w + ")";
@@ -2135,6 +2855,11 @@ function openReview(tabsSource, labelTitle) {
   }
 
   var weeksDone = Object.keys(activeWeeksMap).length;
+  var volStr = totalVolumeKg >= 1000
+    ? ((Math.round(totalVolumeKg / 100) / 10) + "t")
+    : (Math.round(totalVolumeKg) + " kg");
+  var roundedRunKm = Math.round(totalRunKm * 10) / 10;
+
   lastReportData = {
     clientName: getDisplayName(),
     labelTitle: labelTitle,
@@ -2142,6 +2867,10 @@ function openReview(tabsSource, labelTitle) {
     totalSets: totalSets,
     improvedCount: improvedCount,
     totalTracked: totalTracked,
+    totalVolumeStr: volStr,
+    totalRunKm: roundedRunKm,
+    fastestPaceStr: fastestOverallPace ? formatPaceMinPerKm(fastestOverallPace) : "",
+    coachNote: !isArchiveView ? String(profile.blockCoachNote || "").trim() : "",
     bestWin: bestWin,
     splits: structuredSplits
   };
@@ -2154,6 +2883,22 @@ function openReview(tabsSource, labelTitle) {
               "<div class='win-badge'>+" + bestWin.pct + "%</div></div>";
   }
 
+  var runSumHtml = "";
+  if (roundedRunKm > 0) {
+    runSumHtml = "<div class='run-summary-box'>" +
+                 "<div><div class='run-sum-lbl'>&#127939; Running &amp; Cardio Totals</div>" +
+                 "<div class='run-sum-main'>" + roundedRunKm + " km logged" + (fastestOverallPace ? (" &bull; Fastest Pace: " + formatPaceMinPerKm(fastestOverallPace)) : "") + "</div></div>" +
+                 "</div>";
+  }
+
+  var coachNoteHtml = "";
+  if (!isArchiveView) {
+    coachNoteHtml = "<div class='coach-note-box'>" +
+                    "<div class='coach-note-lbl'>Block Highlight / Coach Note (Included on PNG)</div>" +
+                    "<input type='text' id='rev-coach-note-in' placeholder='Add a takeaway or trainer note before sharing...' value='" + esc(profile.blockCoachNote || "") + "' oninput='updateBlockCoachNote(this.value)'>" +
+                    "</div>";
+  }
+
   var bodyHtml = splitSectionsHtml || "<div class='empty'>Log sets across a few weeks first, then open <strong>Block Review</strong> to see your progression bars.</div>";
 
   var fullHtml = "<div class='rev-hero'>" +
@@ -2164,13 +2909,20 @@ function openReview(tabsSource, labelTitle) {
                  "</div>" +
                  "<div class='rev-kpis'>" +
                  "<div class='kpi-box'><div class='kpi-num'>" + weeksDone + "/8</div><div class='kpi-lbl'>Weeks Active</div></div>" +
+                 "<div class='kpi-box'><div class='kpi-num'>" + improvedCount + "/" + totalTracked + "</div><div class='kpi-lbl'>Lifts &amp; Runs Up</div></div>" +
                  "<div class='kpi-box'><div class='kpi-num'>" + totalSets + "</div><div class='kpi-lbl'>Sets Logged</div></div>" +
-                 "<div class='kpi-box'><div class='kpi-num'>" + improvedCount + "/" + totalTracked + "</div><div class='kpi-lbl'>Lifts Up</div></div>" +
+                 "<div class='kpi-box'><div class='kpi-num'>" + (roundedRunKm > 0 && totalVolumeKg === 0 ? (roundedRunKm + " km") : volStr) + "</div><div class='kpi-lbl'>" + (roundedRunKm > 0 && totalVolumeKg === 0 ? "Distance Run" : "Volume Lifted") + "</div></div>" +
                  "</div></div>" +
-                 "<div class='card'>" + winHtml + bodyHtml + "</div>";
+                 "<div class='card'>" + winHtml + runSumHtml + coachNoteHtml + bodyHtml + "</div>";
 
   document.getElementById("review-content").innerHTML = fullHtml;
   showView("review");
+}
+
+function updateBlockCoachNote(val) {
+  profile.blockCoachNote = val;
+  if (lastReportData) lastReportData.coachNote = String(val || "").trim();
+  save();
 }
 
 // Canvas Drawing Helpers for High-Resolution 8-Week PNG Report Card
@@ -2206,6 +2958,8 @@ function buildReportPngBlob(data) {
     var headerH = 265;
     var bodyH = 36;
     if (data.bestWin) bodyH += 108;
+    if (data.totalRunKm > 0) bodyH += 92;
+    if (data.coachNote) bodyH += 88;
 
     for (var s = 0; s < data.splits.length; s++) {
       bodyH += 46;
@@ -2255,14 +3009,19 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = "#94a3b8";
     ctx.fillText(fitCanvasText(ctx, data.labelTitle, innerW), PAD, 134);
 
-    var kpiGap = 16;
-    var kpiW = (innerW - kpiGap * 2) / 3;
+    var kpiGap = 14;
+    var kpiW = (innerW - kpiGap * 3) / 4;
     var kpiY = 158;
     var kpiH = 84;
+    var fourthMetric = (data.totalRunKm > 0 && data.totalVolumeStr === "0 kg")
+      ? { num: data.totalRunKm + " km", lbl: "DISTANCE RUN" }
+      : { num: data.totalVolumeStr, lbl: "VOLUME LIFTED" };
+
     var kpis = [
       { num: data.weeksDone + "/8", lbl: "WEEKS ACTIVE" },
+      { num: data.improvedCount + "/" + data.totalTracked, lbl: "PROGRESSED" },
       { num: String(data.totalSets), lbl: "SETS LOGGED" },
-      { num: data.improvedCount + "/" + data.totalTracked, lbl: "LIFTS UP" }
+      fourthMetric
     ];
 
     for (var k = 0; k < kpis.length; k++) {
@@ -2275,11 +3034,11 @@ function buildReportPngBlob(data) {
       ctx.stroke();
 
       ctx.textAlign = "center";
-      ctx.font = "900 30px " + fontStack;
+      ctx.font = "900 27px " + fontStack;
       ctx.fillStyle = "#ffffff";
       ctx.fillText(kpis[k].num, kx + kpiW / 2, kpiY + 42);
 
-      ctx.font = "700 13px " + fontStack;
+      ctx.font = "700 12px " + fontStack;
       ctx.fillStyle = "#cbd5e1";
       ctx.fillText(kpis[k].lbl, kx + kpiW / 2, kpiY + 66);
     }
@@ -2318,6 +3077,47 @@ function buildReportPngBlob(data) {
       ctx.fillText("+" + data.bestWin.pct + "%", badgeX + badgeW / 2, badgeY + 29);
 
       curY += 108;
+    }
+
+    if (data.totalRunKm > 0) {
+      drawRoundRect(ctx, PAD, curY, innerW, 74, 16);
+      ctx.fillStyle = "#cffafe";
+      ctx.fill();
+      ctx.strokeStyle = "#0891b2";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.font = "900 13px " + fontStack;
+      ctx.fillStyle = "#0e7490";
+      ctx.fillText("RUNNING & CARDIO SUMMARY", PAD + 22, curY + 28);
+
+      ctx.font = "800 20px " + fontStack;
+      ctx.fillStyle = "#0f172a";
+      var runLine = data.totalRunKm + " km Total Distance" + (data.fastestPaceStr ? ("   •   Fastest Pace: " + data.fastestPaceStr) : "");
+      ctx.fillText(fitCanvasText(ctx, runLine, innerW - 44), PAD + 22, curY + 56);
+
+      curY += 92;
+    }
+
+    if (data.coachNote) {
+      drawRoundRect(ctx, PAD, curY, innerW, 70, 16);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(15,23,42,0.12)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.font = "900 12px " + fontStack;
+      ctx.fillStyle = "#0071e3";
+      ctx.fillText("BLOCK TAKEAWAY / COACH NOTE", PAD + 20, curY + 26);
+
+      ctx.font = "600 18px " + fontStack;
+      ctx.fillStyle = "#1e293b";
+      ctx.fillText(fitCanvasText(ctx, "“" + data.coachNote + "”", innerW - 40), PAD + 20, curY + 52);
+
+      curY += 88;
     }
 
     for (var sp = 0; sp < data.splits.length; sp++) {
@@ -2415,8 +3215,15 @@ function buildCleanFallbackText(data) {
     "Summary",
     "• Weeks Active: " + data.weeksDone + "/8",
     "• Total Sets: " + data.totalSets,
-    "• Lifts Up: " + data.improvedCount + "/" + data.totalTracked
+    "• Progressed: " + data.improvedCount + "/" + data.totalTracked,
+    "• Volume Lifted: " + data.totalVolumeStr
   ];
+  if (data.totalRunKm > 0) {
+    lines.push("• Distance Run: " + data.totalRunKm + " km" + (data.fastestPaceStr ? " (Fastest: " + data.fastestPaceStr + ")" : ""));
+  }
+  if (data.coachNote) {
+    lines.push("", "Note: " + data.coachNote);
+  }
   if (data.bestWin) {
     lines.push("", "Biggest Progress Jump", "• " + data.bestWin.name + ": " + data.bestWin.summary + " (+" + data.bestWin.pct + "%)");
   }
@@ -2482,12 +3289,13 @@ function shareReviewReport() {
 function openArchiveReview(archIdx) {
   if (!profile.archives[archIdx]) return;
   var arch = profile.archives[archIdx];
-  openReview(arch.tabs, "Block #" + (archIdx + 1) + " Review (" + arch.date + ")");
+  openReview(arch.tabs, "Block #" + (archIdx + 1) + " Review (" + arch.date + ")", true);
 }
 
 function selectTab(idx) {
   activeTabIdx = idx;
   focusedSetMap = {};
+  expandedNotesMap = {};
   renderCard();
 }
 
@@ -2529,8 +3337,22 @@ function unlinkChain(startIdx, endIdx) {
 
 function updSet(exIdx, setIdx, field, val) {
   var tab = profile.tabs[activeTabIdx];
-  var sets = getWeekSets(tab.exercises[exIdx], activeWeek);
+  var ex = tab.exercises[exIdx];
+  var sets = getWeekSets(ex, activeWeek);
   sets[setIdx][field] = val;
+
+  if (ex.mode === "running") {
+    var pill = document.getElementById("pace-pill-" + exIdx + "-" + setIdx);
+    if (pill) {
+      var rm = computeRunMetrics(sets[setIdx].w, sets[setIdx].r);
+      if (rm) {
+        pill.textContent = "Pace: " + rm.paceStr + "  •  Speed: " + rm.speedStr;
+        pill.style.display = "block";
+      } else {
+        pill.style.display = "none";
+      }
+    }
+  }
 
   if (String(val || "").trim() !== "") {
     if (!tab.weekDates) tab.weekDates = {};
@@ -2588,16 +3410,19 @@ function moveEx(exIdx, dir) {
   list[to] = tmp;
   sanitizeChains(list);
   focusedSetMap = {};
+  expandedNotesMap = {};
   save(); renderCard();
 }
 
 function delExercise(exIdx) {
   if (!confirm("Remove this exercise from all 8 weeks?")) return;
+  recordAutoSnapshot("Before Exercise Delete");
   var list = profile.tabs[activeTabIdx].exercises;
   if (exIdx > 0 && list[exIdx - 1]) list[exIdx - 1].ssWithNext = false;
   list.splice(exIdx, 1);
   sanitizeChains(list);
   focusedSetMap = {};
+  expandedNotesMap = {};
   save(); renderCard();
 }
 
@@ -2772,14 +3597,7 @@ document.getElementById("m-confirm").onclick = submitModal;
   });
 });
 
-document.getElementById("new-ex-name").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    document.getElementById("btn-add-ex").click();
-  }
-});
-
-// Settings / Backup, Timer Toggle, Storage Recovery Scan, File Export/Import & Hard Reset
+// Settings / Backup, Timer Toggle, Auto-Snapshots, Storage Recovery Scan, File Export/Import & Hard Reset
 function resetDangerUI() {
   document.getElementById("reset-box").style.display = "none";
   document.getElementById("btn-show-reset").style.display = "block";
@@ -2790,7 +3608,9 @@ function resetDangerUI() {
 document.getElementById("btn-open-settings").onclick = function() {
   document.getElementById("bk-msg").textContent = "";
   document.getElementById("storage-scan-list").style.display = "none";
+  document.getElementById("snapshot-list").style.display = "none";
   document.getElementById("settings-name-lbl").textContent = String(profile.name || "").trim() || DEFAULT_BRAND;
+  document.getElementById("bk-last-lbl").textContent = profile.lastBackup ? profile.lastBackup : "Never";
   document.getElementById("chk-timer-enabled").checked = profile.timerEnabled !== false;
   resetDangerUI();
   document.getElementById("bk-modal-bg").className = "modal-backdrop open";
@@ -2813,6 +3633,49 @@ document.getElementById("bk-modal-bg").onclick = function(e) {
     this.className = "modal-backdrop";
     resetDangerUI();
   }
+};
+
+function restoreAutoSnapshot(idx) {
+  var msg = document.getElementById("bk-msg");
+  try {
+    var snaps = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
+    if (!snaps[idx] || !snaps[idx].payload) return;
+    var norm = normalizeToProfile(JSON.parse(snaps[idx].payload));
+    if (norm) {
+      profile = norm;
+      activeTabIdx = 0;
+      activeWeek = highestLoggedWeek();
+      save();
+      applyIdentityUI();
+      if (currentView === "home") renderHome();
+      else renderCard();
+      msg.style.color = "var(--ok)";
+      msg.textContent = "Restored snapshot from " + snaps[idx].time;
+    }
+  } catch (e) {
+    msg.style.color = "var(--del)";
+    msg.textContent = "Could not restore snapshot";
+  }
+}
+
+document.getElementById("btn-show-snapshots").onclick = function() {
+  var box = document.getElementById("snapshot-list");
+  var html = "";
+  try {
+    var snaps = JSON.parse(localStorage.getItem(SNAP_KEY) || "[]");
+    for (var i = 0; i < snaps.length; i++) {
+      html += "<div class='rec-item'>" +
+              "<div><div>" + esc(snaps[i].time) + "</div>" +
+              "<div style='font-size:0.68rem; color:var(--muted);'>" + esc(snaps[i].reason) + "</div></div>" +
+              "<button type='button' class='btn btn-soft btn-sm' onclick='restoreAutoSnapshot(" + i + ")'>Restore</button>" +
+              "</div>";
+    }
+  } catch (e) {}
+  if (!html) {
+    html = "<div style='font-size:0.74rem; color:var(--muted); text-align:center; padding:6px;'>No auto-snapshots saved yet.</div>";
+  }
+  box.innerHTML = html;
+  box.style.display = "flex";
 };
 
 function restoreFromStorageKey(k) {
@@ -2846,6 +3709,7 @@ document.getElementById("btn-scan-storage").onclick = function() {
   try {
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
+      if (k === SNAP_KEY) continue;
       var rawVal = localStorage.getItem(k) || "";
       var norm = null;
       try { norm = normalizeToProfile(JSON.parse(rawVal)); } catch (e) {}
@@ -2868,22 +3732,44 @@ document.getElementById("btn-scan-storage").onclick = function() {
   box.style.display = "flex";
 };
 
+function stampBackupCompleted(msgText) {
+  var now = new Date();
+  profile.lastBackup = now.toLocaleDateString("en-NZ", { day: "numeric", month: "short", year: "numeric" });
+  save();
+  var bkLbl = document.getElementById("bk-last-lbl");
+  if (bkLbl) bkLbl.textContent = profile.lastBackup;
+  var msg = document.getElementById("bk-msg");
+  msg.style.color = "var(--ok)";
+  msg.textContent = msgText;
+}
+
 document.getElementById("btn-bk-export-file").onclick = function() {
   var payload = JSON.stringify(profile, null, 2);
   var blob = new Blob([payload], { type: "application/json" });
-  var url = URL.createObjectURL(blob);
   var d = new Date();
   var stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  var fileName = "edge-fitness-vip-backup-" + stamp + ".json";
+  var file = new File([blob], fileName, { type: "application/json" });
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({
+      title: "Edge Fitness VIP Backup",
+      files: [file]
+    }).then(function() {
+      stampBackupCompleted("Backup shared / saved (" + profile.tabs.length + " split(s))");
+    }).catch(function() {});
+    return;
+  }
+
+  var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
   a.href = url;
-  a.download = "edge-fitness-vip-backup-" + stamp + ".json";
+  a.download = fileName;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-  var msg = document.getElementById("bk-msg");
-  msg.style.color = "var(--ok)";
-  msg.textContent = "Downloaded backup file (" + profile.tabs.length + " split(s))";
+  stampBackupCompleted("Downloaded backup file (" + profile.tabs.length + " split(s))");
 };
 
 document.getElementById("btn-bk-import-file").onclick = function() {
@@ -2899,6 +3785,7 @@ document.getElementById("bk-file-in").onchange = function(e) {
     try {
       var norm = normalizeToProfile(JSON.parse(ev.target.result));
       if (norm) {
+        recordAutoSnapshot("Before File Import");
         profile = norm;
         activeTabIdx = 0;
         activeWeek = highestLoggedWeek();
@@ -2924,8 +3811,7 @@ document.getElementById("btn-bk-copy").onclick = function() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(payload).catch(function() {});
   }
-  document.getElementById("bk-msg").style.color = "var(--ok)";
-  document.getElementById("bk-msg").textContent = "Workout data copied to clipboard";
+  stampBackupCompleted("Workout data copied to clipboard");
 };
 
 document.getElementById("btn-bk-rest").onclick = function() {
@@ -2935,6 +3821,7 @@ document.getElementById("btn-bk-rest").onclick = function() {
   try {
     var norm = normalizeToProfile(JSON.parse(rawIn));
     if (norm) {
+      recordAutoSnapshot("Before Code Restore");
       profile = norm;
       activeTabIdx = 0;
       activeWeek = highestLoggedWeek();
@@ -2996,15 +3883,19 @@ document.getElementById("reset-confirm-in").oninput = function() {
 
 document.getElementById("btn-exec-reset").onclick = function() {
   if (document.getElementById("reset-confirm-in").value.trim().toUpperCase() !== "RESET") return;
+  recordAutoSnapshot("Before Hard Reset");
   profile = {
     name: "",
     timerEnabled: true,
+    lastBackup: "",
+    blockCoachNote: "",
     tabs: [],
     archives: []
   };
   activeTabIdx = 0;
   activeWeek = 1;
   focusedSetMap = {};
+  expandedNotesMap = {};
   save();
   applyIdentityUI();
   document.getElementById("bk-box").value = "";
@@ -3022,15 +3913,16 @@ document.getElementById("btn-home-nav").onclick = function() {
 };
 
 document.getElementById("btn-home-review").onclick = function() {
-  openReview(profile.tabs, "Current 8-Week Block");
+  openReview(profile.tabs, "Current 8-Week Block", false);
 };
 
 document.getElementById("btn-open-review").onclick = function() {
-  openReview(profile.tabs, "Current 8-Week Block");
+  openReview(profile.tabs, "Current 8-Week Block", false);
 };
 
 document.getElementById("btn-del-tab").onclick = function() {
   if (!confirm("Remove the '" + profile.tabs[activeTabIdx].name + "' split?")) return;
+  recordAutoSnapshot("Before Split Delete");
   profile.tabs.splice(activeTabIdx, 1);
   activeTabIdx = 0;
   save();
@@ -3042,18 +3934,7 @@ document.getElementById("btn-del-tab").onclick = function() {
 };
 
 document.getElementById("btn-add-ex").onclick = function() {
-  var inp = document.getElementById("new-ex-name");
-  var name = inp.value.trim();
-  if (!name) return;
-  var isStair = /stair|master|stepmill/i.test(name);
-  profile.tabs[activeTabIdx].exercises.push({
-    name: name,
-    weeks: {},
-    ssWithNext: false,
-    mode: isStair ? "levels" : "weighted"
-  });
-  inp.value = "";
-  save(); renderCard();
+  addExerciseByName(document.getElementById("new-ex-name").value, "");
 };
 
 document.getElementById("btn-copy-prev").onclick = function() {
@@ -3082,12 +3963,14 @@ document.getElementById("btn-copy-prev").onclick = function() {
 
 document.getElementById("btn-new-block").onclick = function() {
   if (!confirm("Archive this 8-week block, view your Final Review, and reset Weeks 1–8 for a fresh block?")) return;
+  recordAutoSnapshot("Before New 8-Week Block");
   if (!profile.archives) profile.archives = [];
   var today = new Date();
   var dt = today.getDate() + "/" + (today.getMonth() + 1) + "/" + today.getFullYear();
   var snapshot = JSON.parse(JSON.stringify(profile.tabs));
   profile.archives.push({
     date: dt,
+    coachNote: profile.blockCoachNote || "",
     tabs: snapshot
   });
   for (var t = 0; t < profile.tabs.length; t++) {
@@ -3096,9 +3979,10 @@ document.getElementById("btn-new-block").onclick = function() {
       profile.tabs[t].exercises[e].weeks = {};
     }
   }
+  profile.blockCoachNote = "";
   activeWeek = 1;
   save();
-  openReview(snapshot, "Completed 8-Week Block (" + dt + ")");
+  openReview(snapshot, "Completed 8-Week Block (" + dt + ")", true);
 };
 
 activeWeek = highestLoggedWeek();
